@@ -211,6 +211,59 @@
     .feature li { font-size: 0.88rem; color: var(--text); display: flex; gap: 10px; align-items: baseline; }
     .feature li::before { content: '✓'; color: var(--red); font-weight: 800; }
 
+    /* ── ADVENTSKALENDER-AKTION ── */
+    .advent-off [data-advent] { display: none !important; }
+    [data-advent-fallback] { display: none !important; }
+    .advent-off [data-advent-fallback] { display: inline-block !important; }
+    .advent-off .hero__phone [data-advent-fallback] { display: block !important; }
+    .hero__badge--advent { display: inline-flex; gap: 6px; align-items: center; letter-spacing: 0.06em; transition: background 0.2s; }
+    .hero__badge--advent:hover { background: var(--red-dark); }
+    .hero__video { width: 280px; animation: float 5s ease-in-out infinite; }
+    .hero__video video { width: 100%; height: 100%; border-radius: 34px; object-fit: cover; display: block; background: #fff; }
+    .advent {
+      position: relative; overflow: hidden; color: #fff;
+      background: linear-gradient(150deg, var(--red) 0%, #8c1535 100%);
+    }
+    .advent::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.18;
+      background-image:
+        radial-gradient(circle, #fff 1.5px, transparent 2px),
+        radial-gradient(circle, #fff 1px, transparent 1.5px);
+      background-size: 90px 90px, 50px 50px;
+      background-position: 0 0, 25px 35px;
+    }
+    .advent__inner {
+      position: relative;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center;
+    }
+    .advent__eyebrow {
+      font-size: 0.75rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(255,255,255,0.8); margin-bottom: 16px;
+    }
+    .advent__title {
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem); font-weight: 900;
+      line-height: 1.05; letter-spacing: -0.04em; margin-bottom: 18px;
+    }
+    .advent__title em { font-style: normal; color: var(--navy); background: #fff; padding: 0 10px; border-radius: 10px; }
+    .advent__status {
+      display: inline-block; margin-bottom: 20px;
+      font-size: 0.85rem; font-weight: 800;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3);
+      padding: 6px 14px; border-radius: 999px;
+    }
+    .advent__sub { font-size: 1.05rem; line-height: 1.7; color: rgba(255,255,255,0.88); max-width: 500px; }
+    .advent__list { list-style: none; margin: 22px 0 32px; display: flex; flex-direction: column; gap: 10px; }
+    .advent__list li { display: flex; gap: 12px; align-items: baseline; font-weight: 600; }
+    .advent__list li::before { content: '★'; color: #FFD66B; }
+    .advent .btn-store { border-color: rgba(255,255,255,0.35); }
+    .advent__phones { position: relative; height: 560px; }
+    .advent__phone { position: absolute; width: 240px; }
+    .advent__phone--back { left: 6%; top: 40px; transform: rotate(-6deg); opacity: 0.95; }
+    .advent__phone--front { right: 6%; top: 0; transform: rotate(4deg); box-shadow: 0 0 0 1px rgba(255,255,255,0.15), 0 40px 90px rgba(0,0,0,0.45); }
+    .advent__phone.reveal.visible.advent__phone--back { transform: rotate(-6deg); }
+    .advent__phone.reveal.visible.advent__phone--front { transform: rotate(4deg); }
+
     /* ── ABLAUF ── */
     .flow { background: var(--gray); }
     .flow__grid {
@@ -344,6 +397,13 @@
       .hero .stores { justify-content: center; }
       .hero__shot { width: 260px; }
       .about__inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero__video { width: 240px; }
+      .advent__inner { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+      .advent__sub { margin: 0 auto; }
+      .advent__list { display: inline-flex; text-align: left; }
+      .advent .stores { justify-content: center; }
+      .advent__phones { height: 470px; max-width: 420px; margin: 0 auto; width: 100%; }
+      .advent__phone { width: 200px; }
       .footer__inner { flex-direction: column; text-align: center; }
     }
     @media (max-width: 560px) {
@@ -378,7 +438,8 @@
   <div class="container">
     <div class="hero__inner">
       <div>
-        <span class="hero__badge reveal">Kostenlos laden</span>
+        <a href="#advent" class="hero__badge hero__badge--advent reveal" data-advent>🎄 <span data-advent-label>Adventskalender: 24 Workouts gratis</span></a>
+        <span class="hero__badge reveal" data-advent-fallback>Kostenlos laden</span>
         <h1 class="hero__title reveal reveal-delay-1">
           Endlich Katrins Sportwelt<br>in deinen <em>Händen.</em>
         </h1>
@@ -398,7 +459,43 @@
         <p class="hero__note reveal reveal-delay-3">Für iPhone und Android · Kurse optional in der App</p>
       </div>
       <div class="hero__phone reveal reveal-delay-2">
-        <img class="hero__shot" src="images/programme.jpg" alt="Katrins Programme in der FitBuddy App: Booty Band Workouts, After Holiday Camp, Free Workouts, Zuckerfrei Challenge">
+        <div class="phone hero__video" data-advent>
+          <video src="images/adventskalender.mp4" poster="images/adventskalender-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Der Adventskalender in der FitBuddy App: Türchen öffnen, Workout machen, abhaken"></video>
+        </div>
+        <img class="hero__shot" data-advent-fallback src="images/programme.jpg" alt="Katrins Programme in der FitBuddy App: Booty Band Workouts, After Holiday Camp, Free Workouts, Zuckerfrei Challenge">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ADVENTSKALENDER-AKTION (blendet sich nach dem 26.12. per Script aus, siehe ADVENT_END) ── -->
+<section class="advent" id="advent" data-advent>
+  <div class="container">
+    <div class="advent__inner">
+      <div class="advent__text">
+        <p class="advent__eyebrow reveal">Fit durch den Advent</p>
+        <h2 class="advent__title reveal reveal-delay-1">24&nbsp;Tage. 24&nbsp;Workouts.<br><em>0&nbsp;Euro.</em></h2>
+        <p class="advent__status reveal reveal-delay-1" data-advent-status>Startet am 1. Dezember</p>
+        <p class="advent__sub reveal reveal-delay-2">Katrins Adventskalender in der App: Vom 1. bis 24. Dezember öffnet sich jeden Tag ein Türchen, und dahinter wartet ein Workout mit Katrin. Komplett kostenlos, für alle.</p>
+        <ul class="advent__list reveal reveal-delay-2">
+          <li>Jeden Tag ein neues Workout mit Katrin</li>
+          <li>Türchen öffnen, mittrainieren, abhaken</li>
+          <li>Dein Fortschritt bis Heiligabend auf einen Blick</li>
+        </ul>
+        <div class="stores reveal reveal-delay-3">
+          <a href="#" class="btn-store" data-store="ios" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+            <span class="btn-store__text"><small>Laden im</small>App Store</span>
+          </a>
+          <a href="#" class="btn-store" data-store="android" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D7FE" d="M3.6 2.3c-.2.2-.3.6-.3 1v17.4c0 .4.1.8.3 1l.1.1 9.7-9.7v-.2L3.7 2.2l-.1.1z"/><path fill="#FFCE00" d="M16.7 15.4l-3.3-3.3v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2h-.1z"/><path fill="#FF3A44" d="M16.8 15.3L13.4 12l-9.8 9.7c.4.4 1 .4 1.7.1l11.5-6.5"/><path fill="#00F076" d="M16.8 8.7L5.3 2.2c-.7-.4-1.3-.3-1.7.1l9.8 9.7 3.4-3.3z"/></svg>
+            <span class="btn-store__text"><small>Jetzt bei</small>Google Play</span>
+          </a>
+        </div>
+      </div>
+      <div class="advent__phones">
+        <div class="phone advent__phone advent__phone--back reveal reveal-delay-1"><img src="images/app-programme-advent.jpg" alt="Startseite der App mit dem Programm Adventskalender, Start 1. Dezember" loading="lazy"></div>
+        <div class="phone advent__phone advent__phone--front reveal reveal-delay-2"><img src="images/app-adventskalender.jpg" alt="Adventskalender in der App: 24 Türchen vor Katrin am Weihnachtsbaum" loading="lazy"></div>
       </div>
     </div>
   </div>
@@ -608,6 +705,28 @@
 </footer>
 
 <script>
+  // ── ADVENTSKALENDER-AKTION: Texte je nach Datum, danach automatisch ausblenden ──
+  const ADVENT_START = new Date(2026, 11, 1);  // 1. Dezember
+  const ADVENT_END   = new Date(2026, 11, 27); // ab 27. Dezember ausgeblendet
+  (() => {
+    const now = new Date();
+    if (now >= ADVENT_END) { document.documentElement.classList.add('advent-off'); return; }
+    let status, label;
+    if (now < ADVENT_START) {
+      const days = Math.ceil((ADVENT_START - now) / 864e5);
+      status = days <= 1 ? 'Startet morgen, am 1. Dezember' : `Startet in ${days} Tagen, am 1. Dezember`;
+      label = days <= 1 ? 'Ab morgen: Adventskalender gratis' : 'Adventskalender: 24 Workouts gratis';
+    } else if (now.getDate() <= 24) {
+      status = `Heute öffnet Türchen ${now.getDate()}`;
+      label = `Türchen ${now.getDate()} ist offen: gratis Workout`;
+    } else {
+      status = 'Alle 24 Türchen sind offen';
+      label = 'Adventskalender: alle 24 Workouts gratis';
+    }
+    document.querySelectorAll('[data-advent-status]').forEach(el => el.textContent = status);
+    document.querySelectorAll('[data-advent-label]').forEach(el => el.textContent = label);
+  })();
+
   // ── STORE LINKS (hier pflegen; leer = Button wird als "bald" angezeigt) ──
   const STORE_LINKS = {
     ios:     'https://apps.apple.com/de/app/fitbuddy-by-katrin/id6774518433',
