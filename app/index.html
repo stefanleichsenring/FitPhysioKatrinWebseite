@@ -219,6 +219,33 @@
     .hero__badge--advent { display: inline-flex; gap: 6px; align-items: center; letter-spacing: 0.06em; transition: background 0.2s; }
     .hero__badge--advent:hover { background: var(--red-dark); }
     .hero__video { width: 280px; animation: float 5s ease-in-out infinite; }
+    .hero__inner { z-index: 1; }
+    .hero__xmas { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .xmas-garland { position: absolute; top: 70px; left: 0; width: 100%; height: 44px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35)); }
+    .xmas-light { animation: xmas-blink 2.4s ease-in-out infinite; }
+    .xmas-star {
+      position: absolute; border-radius: 50%; background: #fff;
+      box-shadow: 0 0 6px 2px rgba(255,230,160,0.7);
+      animation: xmas-twinkle var(--d, 3s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s); opacity: 0.2;
+    }
+    .xmas-sparkle {
+      position: absolute; color: #FFE08A; line-height: 1;
+      text-shadow: 0 0 8px rgba(255,224,138,0.9), 0 0 18px rgba(255,224,138,0.5);
+      animation: xmas-twinkle var(--d, 4s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s); opacity: 0.2;
+    }
+    @keyframes xmas-twinkle {
+      0%, 100% { opacity: 0.12; transform: scale(0.6); }
+      50%      { opacity: 1;    transform: scale(1); }
+    }
+    @keyframes xmas-blink {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.35; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .xmas-star, .xmas-sparkle, .xmas-light { animation: none; opacity: 0.7; }
+    }
     .hero__video video { width: 100%; height: 100%; border-radius: 34px; object-fit: cover; display: block; background: #fff; }
     .advent {
       position: relative; overflow: hidden; color: #fff;
@@ -435,6 +462,8 @@
 
 <!-- ── HERO ── -->
 <section class="hero">
+  <!-- Weihnachts-Deko (Girlande + Sterne), wird per Script befüllt und verschwindet mit der Aktion -->
+  <div class="hero__xmas" data-advent aria-hidden="true"></div>
   <div class="container">
     <div class="hero__inner">
       <div>
@@ -725,6 +754,41 @@
     }
     document.querySelectorAll('[data-advent-status]').forEach(el => el.textContent = status);
     document.querySelectorAll('[data-advent-label]').forEach(el => el.textContent = label);
+
+    // Weihnachts-Deko im Hero: Tannengirlande mit Lichtern + funkelnde Sterne
+    const xmas = document.querySelector('.hero__xmas');
+    let seed = 7;
+    const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const lightColors = ['#FFD66B', '#FF5A6E', '#FFFFFF', '#FFD66B', '#7FE0A8'];
+    let swags = '', lights = '', knots = '';
+    for (let x0 = 0, i = 0; x0 < 1200; x0 += 200) {
+      swags += `<path d="M${x0} 6 Q${x0 + 100} 46 ${x0 + 200} 6"/>`;
+      [0.2, 0.4, 0.6, 0.8].forEach(t => {
+        const c = lightColors[i++ % lightColors.length];
+        lights += `<circle class="xmas-light" cx="${x0 + 200 * t}" cy="${(6 + 80 * t * (1 - t) + 4).toFixed(1)}" r="3.6" fill="${c}" style="animation-delay:${(i * 0.37) % 2.4}s;filter:drop-shadow(0 0 4px ${c})"/>`;
+      });
+      knots += `<g transform="translate(${x0 + 200} 7)"><path d="M0-6 1.8-1.8 6 0 1.8 1.8 0 6-1.8 1.8-6 0-1.8-1.8Z" fill="#FFD66B"/></g>`;
+    }
+    xmas.innerHTML =
+      `<svg class="xmas-garland" viewBox="0 0 1200 44" preserveAspectRatio="xMidYMin slice">
+        <g fill="none" stroke-linecap="round">
+          <g stroke="#1d4d33" stroke-width="11">${swags}</g>
+          <g stroke="#2f7a4f" stroke-width="7" stroke-dasharray="2 5">${swags}</g>
+          <g stroke="#4fa36f" stroke-width="3" stroke-dasharray="1 7" opacity="0.8">${swags}</g>
+        </g>${lights}${knots}
+      </svg>`;
+    for (let n = 0; n < 46; n++) {
+      const s = document.createElement('span');
+      const sparkle = n % 7 === 0;
+      s.className = sparkle ? 'xmas-sparkle' : 'xmas-star';
+      if (sparkle) { s.textContent = '✦'; s.style.fontSize = `${10 + rand() * 10}px`; }
+      else { const size = 1.5 + rand() * 2.5; s.style.width = s.style.height = `${size}px`; }
+      s.style.left = `${rand() * 100}%`;
+      s.style.top = `${18 + rand() * 80}%`;
+      s.style.setProperty('--d', `${2.5 + rand() * 3}s`);
+      s.style.setProperty('--delay', `${-rand() * 5}s`);
+      xmas.appendChild(s);
+    }
   })();
 
   // ── STORE LINKS (hier pflegen; leer = Button wird als "bald" angezeigt) ──
