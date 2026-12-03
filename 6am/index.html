@@ -38,6 +38,21 @@
       font: 700 0.78rem Inter, sans-serif; padding: 8px 12px; cursor: pointer; flex-shrink: 0;
     }
     .pricing-card__copy:hover { background: #b51c42; }
+    .am-video {
+      position: relative; width: 100%; max-width: 330px; margin: 0 auto; aspect-ratio: 480/848;
+      border-radius: 28px; overflow: hidden; background: #0d1a26;
+      box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255,255,255,0.06);
+    }
+    .am-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .am-video__play {
+      position: absolute; inset: 0; border: none; cursor: pointer;
+      background: linear-gradient(180deg, rgba(13,26,38,0) 40%, rgba(13,26,38,0.65) 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+      font-family: inherit;
+    }
+    .am-video__play:hover .video-play__btn { transform: scale(1.08); box-shadow: 0 12px 48px rgba(210,35,78,0.7); }
+    .am-video.is-playing .am-video__play, .am-video.is-playing .video-badge { display: none; }
+    @media (max-width: 640px) { .am-video { max-width: 280px; } }
     .trainer__img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
   </style>
 </head>
@@ -100,16 +115,15 @@
         </div>
       </div>
 
-      <!-- Video Placeholder -->
+      <!-- Video -->
       <div class="fade-up fade-up-delay-2">
-        <div class="video-wrap" role="button" aria-label="Video abspielen" tabindex="0">
+        <div class="am-video" id="am-video">
+          <video src="video/6am-inspiration.mp4" poster="video/6am-inspiration-poster.jpg" preload="metadata" playsinline></video>
           <div class="video-badge">Live Training</div>
-          <div class="video-play">
-            <div class="video-play__btn">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
-            </div>
-            <span class="video-play__label">Schau rein – 2 Min.</span>
-          </div>
+          <button type="button" class="am-video__play" aria-label="Video abspielen">
+            <span class="video-play__btn"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-play__label">Schau rein – 1 Min.</span>
+          </button>
         </div>
       </div>
     </div>
@@ -388,6 +402,22 @@
       else { var t = document.createElement('textarea'); t.value = code; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); }
     });
   });
+</script>
+
+<script>
+  (function () {
+    var box = document.getElementById('am-video');
+    if (!box) return;
+    var v = box.querySelector('video');
+    box.querySelector('.am-video__play').addEventListener('click', function () {
+      box.classList.add('is-playing');
+      v.controls = true;
+      v.play();
+    });
+    v.addEventListener('ended', function () {
+      v.controls = false; v.load(); box.classList.remove('is-playing');
+    });
+  })();
 </script>
 
 <!-- Structured Data -->
