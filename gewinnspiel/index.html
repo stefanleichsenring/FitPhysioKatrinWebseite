@@ -505,7 +505,7 @@
     </div>
 
     <p class="gw-smallprint">
-      Teilnahmezeitraum: 07.12.2026, 00:00 Uhr, bis 13.12.2026, 23:59 Uhr (deutsche Zeit); frühere Anmeldungen nehmen ebenfalls teil. Auslosung am 14.12.2026. Teilnahme ab 18 Jahren, ohne Kaufverpflichtung. Die Gewinner werden per E-Mail und Telefon benachrichtigt. Dieses Gewinnspiel steht in keiner Verbindung zu Instagram oder Meta und wird von diesen weder gesponsert noch unterstützt.
+      Teilnahmezeitraum: 07.12.2026, 00:00 Uhr, bis 13.12.2026, 23:59 Uhr (deutsche Zeit). Auslosung am 14.12.2026. Teilnahme ab 18 Jahren, ohne Kaufverpflichtung. Die Gewinner werden per E-Mail und Telefon benachrichtigt. Dieses Gewinnspiel steht in keiner Verbindung zu Instagram oder Meta und wird von diesen weder gesponsert noch unterstützt.
     </p>
   </div>
 </section>
@@ -568,8 +568,8 @@
       document.getElementById('countdown').style.display = 'none';
       return false;
     }
-    var target = END;
-    cdLabel.textContent = 'Teilnahme endet in';
+    var target = now < START ? START : END;
+    cdLabel.textContent = now < START ? 'Das Gewinnspiel startet in' : 'Teilnahme endet in';
     var diff = Math.max(0, Math.floor((target - now) / 1000));
     cdNums.d.textContent = Math.floor(diff / 86400);
     cdNums.h.textContent = pad(Math.floor(diff % 86400 / 3600));
