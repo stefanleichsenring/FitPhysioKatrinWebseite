@@ -64,7 +64,6 @@
       padding: 7px 14px; border-radius: 12px; white-space: pre-line;
       text-shadow: 0 1px 2px rgba(0,0,0,0.25);
     }
-    .am-video video::cue { opacity: 0; }
     @media (max-width: 640px) { .am-video { max-width: 280px; } .am-video__cap span { font-size: 0.88rem; } }
     .trainer__img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
   </style>
@@ -131,9 +130,7 @@
       <!-- Video -->
       <div class="fade-up fade-up-delay-2">
         <div class="am-video" id="am-video">
-          <video src="video/6am-inspiration.mp4" poster="video/6am-inspiration-poster.jpg" preload="metadata" playsinline>
-            <track kind="subtitles" src="video/6am-inspiration.de.vtt" srclang="de" label="Deutsch" default>
-          </video>
+          <video src="video/6am-inspiration.mp4" poster="video/6am-inspiration-poster.jpg" preload="metadata" playsinline></video>
           <div class="am-video__cap" aria-hidden="true"><span></span></div>
           <div class="video-badge">Live Training</div>
           <button type="button" class="am-video__play" aria-label="Video abspielen">
@@ -430,17 +427,21 @@
       v.controls = true;
       v.play();
     });
-    // Untertitel: Spur versteckt halten und selbst als Overlay anzeigen
-    var cap = box.querySelector('.am-video__cap'), capText = cap.querySelector('span');
-    var track = v.textTracks && v.textTracks[0];
-    if (track) {
-      track.mode = 'hidden';
-      track.addEventListener('cuechange', function () {
-        var c = track.activeCues && track.activeCues[0];
-        if (c) { capText.textContent = c.text; cap.classList.add('is-on'); }
-        else { cap.classList.remove('is-on'); }
-      });
+    // Untertitel (Overlay, Zeiten in Sekunden)
+    var CUES = [[12.28, 14.2, "Los geht's!"], [14.2, 17.45, "Und tap – und tap ab.\nJawohl, richtig gut!"], [17.5, 19.65, "Tap – und weiter – und tap."], [19.76, 23.15, "Von rechts nach links,\nvon rechts nach links …"], [23.2, 25.5, "Von rechts – jawohl, super gut!"], [25.58, 28.0, "Und denk dran: Die Hände\nunterstützen den Kopf."], [28.0, 30.1, "Die Hände unterstützen den Kopf."], [30.1, 32.7, "Und tap, und tap, und tap."], [33.0, 35.15, "Ich wünsche euch einen\ngroßartigen Start in den Tag,"], [35.15, 36.3, "ganz viel Erfolg bei der Arbeit,"], [36.3, 38.0, "und wir sehen uns dann\nübermorgen wieder."], [38.3, 39.3, "Gruß und Kuss!"], [39.34, 40.85, "Es gibt kein schöneres Gefühl,"], [40.85, 43.4, "als morgens gleich schon\nden Sport erledigt zu haben."], [43.54, 45.4, "Bevor die Kinder wach werden,\nbevor du frühstückst,"], [45.4, 47.3, "bevor du den ersten\nKaffee anstellst,"], [47.3, 48.9, "hast du einfach\nalles schon erledigt."], [48.98, 50.7, "Mehr Energie im Alltag\ngibt es nicht."], [50.76, 51.58, "Ich freue mich auf dich."], [51.58, 53.6, "Sei einfach dabei\nund probier es aus!"]];
+    var cap = box.querySelector('.am-video__cap'), capText = cap.querySelector('span'), current = null;
+    function syncCap() {
+      var t = v.currentTime, hit = null;
+      for (var i = 0; i < CUES.length; i++) { if (t >= CUES[i][0] && t < CUES[i][1]) { hit = CUES[i]; break; } }
+      if (hit !== current) {
+        current = hit;
+        if (hit) { capText.textContent = hit[2]; cap.classList.add('is-on'); } else { cap.classList.remove('is-on'); }
+      }
     }
+    function loop() { syncCap(); if (!v.paused && !v.ended) requestAnimationFrame(loop); }
+    v.addEventListener('play', function () { requestAnimationFrame(loop); });
+    v.addEventListener('timeupdate', syncCap);
+    v.addEventListener('seeked', syncCap);
     v.addEventListener('ended', function () {
       v.controls = false; v.load(); box.classList.remove('is-playing');
     });
