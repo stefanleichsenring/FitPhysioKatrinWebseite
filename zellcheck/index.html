@@ -12,6 +12,7 @@
   <meta property="og:title" content="Zellcheck – Trockenbluttest zum Fettsäureprofil inkl. Auswertung">
   <meta property="og:description" content="Testkit für zuhause · Analyse im unabhängigen Fachlabor · 30 Minuten persönliche Auswertung per Zoom">
   <meta property="og:url" content="https://fitphysiokatrin.com/zellcheck">
+  <meta property="og:image" content="https://fitphysiokatrin.com/zellcheck/images/zellcheck-produktbild.jpg">
 
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -81,10 +82,9 @@
 
     .zc-gallery { position: sticky; top: 104px; }
     .zc-gallery__main {
-      background: var(--zc-gray); border-radius: 16px; aspect-ratio: 1 / 1;
-      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      background: var(--zc-gray); border-radius: 16px; aspect-ratio: 1 / 1; overflow: hidden;
     }
-    .zc-gallery__main svg { width: 82%; height: auto; }
+    .zc-gallery__main img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .zc-badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
     .zc-badge {
       border: 1px solid var(--zc-border); border-radius: 12px; padding: 14px 12px;
@@ -130,14 +130,10 @@
       .zc-product { padding-top: 104px; }
       .zc-product__grid { grid-template-columns: 1fr; gap: 32px; }
       .zc-gallery { position: static; }
-      .zc-gallery__main { aspect-ratio: 4 / 3; }
-      .zc-gallery__main svg { width: 66%; }
     }
     @media (max-width: 480px) {
       .zc-product { padding-top: 92px; }
       .zc-breadcrumb { margin-bottom: 16px; }
-      .zc-gallery__main { aspect-ratio: 16 / 10; }
-      .zc-gallery__main svg { width: 58%; }
       .zc-badges { gap: 8px; margin-top: 10px; }
       .zc-badge { padding: 10px 8px; align-items: center; text-align: center; gap: 4px; }
       .zc-badge strong { font-size: 0.74rem; }
@@ -325,39 +321,10 @@
     <div class="zc-breadcrumb"><a href="https://fitphysiokatrin.com">Fit.Physio.Katrin</a> · Zellcheck</div>
 
     <div class="zc-product__grid">
-      <!-- Produktbild (Platzhalter-Illustration, bis echte Fotos vom Testkit da sind) -->
+      <!-- Produktbild: Vorlage in mockups/zellcheck/produktbild -->
       <div class="zc-gallery">
         <div class="zc-gallery__main">
-          <svg viewBox="0 0 400 400" role="img" aria-label="Illustration: Trockenblut-Testkarte mit Blutstropfen, Stechhilfe und Versandumschlag">
-            <!-- Umschlag -->
-            <g transform="rotate(-8 140 250)">
-              <rect x="40" y="170" width="230" height="160" rx="10" fill="#fff" stroke="#DADDE0" stroke-width="2"/>
-              <path d="M40 180l115 80 115-80" fill="none" stroke="#DADDE0" stroke-width="2"/>
-              <rect x="190" y="290" width="62" height="22" rx="4" fill="#2C3B49" opacity="0.12"/>
-            </g>
-            <!-- Testkarte -->
-            <g transform="rotate(6 250 170)">
-              <rect x="150" y="70" width="200" height="200" rx="12" fill="#fff" stroke="#2C3B49" stroke-width="2.5"/>
-              <rect x="150" y="70" width="200" height="44" rx="12" fill="#2C3B49"/>
-              <rect x="150" y="100" width="200" height="14" fill="#2C3B49"/>
-              <text x="250" y="98" text-anchor="middle" font-family="Manrope, sans-serif" font-size="15" font-weight="800" fill="#fff" letter-spacing="2">ZELLCHECK</text>
-              <circle cx="205" cy="170" r="30" fill="none" stroke="#DADDE0" stroke-width="2" stroke-dasharray="5 5"/>
-              <circle cx="295" cy="170" r="30" fill="none" stroke="#DADDE0" stroke-width="2" stroke-dasharray="5 5"/>
-              <circle cx="205" cy="170" r="19" fill="#D2234E"/>
-              <circle cx="295" cy="170" r="16" fill="#D2234E" opacity="0.9"/>
-              <rect x="175" y="222" width="80" height="8" rx="4" fill="#E8E8E8"/>
-              <rect x="175" y="238" width="120" height="8" rx="4" fill="#E8E8E8"/>
-              <rect x="305" y="222" width="24" height="24" rx="3" fill="none" stroke="#2C3B49" stroke-width="2"/>
-              <path d="M309 230h4v4h-4zM317 238h4v4h-4zM317 226h4v4h-4z" fill="#2C3B49"/>
-            </g>
-            <!-- Stechhilfe -->
-            <g transform="rotate(-35 320 320)">
-              <rect x="280" y="306" width="96" height="26" rx="13" fill="#2C3B49"/>
-              <rect x="260" y="312" width="26" height="14" rx="4" fill="#D2234E"/>
-            </g>
-            <!-- Tropfen -->
-            <path d="M92 92s-16 18-16 30a16 16 0 0 0 32 0c0-12-16-30-16-30z" fill="#D2234E"/>
-          </svg>
+          <img src="images/zellcheck-produktbild.jpg" width="1200" height="1200" alt="Katrin mit der Zellcheck-Testbox: Trockenbluttest inklusive persönlicher Auswertung">
         </div>
         <div class="zc-badges">
           <div class="zc-badge">
