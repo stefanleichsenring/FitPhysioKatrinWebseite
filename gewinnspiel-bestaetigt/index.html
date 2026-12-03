@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Du bist dabei – Gewinnspiel | Fit.Physio.Katrin</title>
+  <meta name="description" content="Deine E-Mail-Adresse ist bestätigt, du nimmst am Gewinnspiel teil. Am Montag, 14.12., wird ausgelost.">
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  <style>
+    .gwd-hero {
+      background: linear-gradient(150deg, var(--navy) 0%, #1e2d3d 60%, #12202e 100%);
+      padding: 150px 0 140px; text-align: center; position: relative; overflow: hidden;
+    }
+    .gwd-hero::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 50% 30%, rgba(210,35,78,0.18) 0%, transparent 60%);
+    }
+    .gwd-check {
+      width: 84px; height: 84px; border-radius: 50%; background: var(--red);
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 28px;
+      box-shadow: 0 10px 40px rgba(210,35,78,0.5); position: relative;
+      animation: gwd-pop 0.6s var(--ease) both;
+    }
+    .gwd-check svg { width: 40px; height: 40px; }
+    @keyframes gwd-pop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .gwd-hero h1 { color: #fff; position: relative; }
+    .gwd-hero__sub { color: rgba(255,255,255,0.7); margin-top: 16px; position: relative; }
+
+    .gwd-card {
+      max-width: 720px; margin: -80px auto 0; position: relative; z-index: 2;
+      background: #fff; border-radius: 24px; padding: 48px;
+      box-shadow: var(--shadow-lg);
+    }
+    .gwd-step { display: flex; gap: 20px; align-items: flex-start; padding: 24px 0; border-bottom: 1px solid #f0f0f0; }
+    .gwd-step:first-child { padding-top: 0; }
+    .gwd-step:last-child { border-bottom: none; padding-bottom: 0; }
+    .gwd-step__icon {
+      width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(210,35,78,0.12), rgba(210,35,78,0.05));
+      display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+    }
+    .gwd-step h2 { font-size: 1.15rem; color: var(--navy); margin-bottom: 6px; letter-spacing: -0.01em; }
+    .gwd-step p { font-size: 1rem; line-height: 1.7; color: #555; }
+    .gwd-step strong { color: var(--navy); }
+    [hidden] { display: none !important; }
+    .gwd-step--alert {
+      background: rgba(210,35,78,0.06); border: 2px solid var(--red) !important;
+      border-radius: 16px; padding: 22px !important; margin-bottom: 8px;
+    }
+    .gwd-step--alert strong { color: var(--red); }
+    .gwd-step__hint { font-size: 0.88rem !important; color: #888 !important; margin-top: 8px; }
+
+    .gwd-app { padding: 96px 0; }
+    .gwd-app__grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; align-items: center; max-width: 920px; margin: 0 auto; }
+    .gwd-app__phone {
+      width: 100%; max-width: 280px; margin: 0 auto; border-radius: 36px;
+      border: 8px solid var(--navy); box-shadow: var(--shadow-lg); overflow: hidden; background: var(--navy);
+    }
+    .gwd-app__phone img { width: 100%; display: block; }
+    .gwd-app h2 { color: var(--navy); margin-bottom: 16px; }
+    .gwd-app p { margin-bottom: 28px; }
+    .gwd-stores { display: flex; gap: 14px; flex-wrap: wrap; }
+    .gwd-store {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: var(--navy); color: #fff; border-radius: 14px;
+      padding: 12px 22px; min-width: 190px;
+      transition: background 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+    .gwd-store:hover { background: var(--navy-light); transform: translateY(-2px); }
+    .gwd-store svg { width: 26px; height: 26px; fill: #fff; flex-shrink: 0; }
+    .gwd-store__small { display: block; font-size: 0.7rem; opacity: 0.75; line-height: 1.2; }
+    .gwd-store__big { display: block; font-size: 1.05rem; font-weight: 700; line-height: 1.2; }
+
+    .footer__links { flex-wrap: wrap; justify-content: center; gap: 10px 24px; }
+
+    @media (max-width: 900px) {
+      .gwd-app__grid { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+      .gwd-stores { justify-content: center; }
+    }
+    @media (max-width: 640px) {
+      .gwd-hero { padding: 120px 0 120px; }
+      .gwd-card { padding: 32px 24px; margin-top: -72px; border-radius: 20px; }
+      .gwd-step { gap: 14px; }
+      .gwd-step__icon { width: 44px; height: 44px; font-size: 1.25rem; }
+      .gwd-app { padding: 72px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="nav" aria-label="Hauptnavigation">
+  <div class="container">
+    <div class="nav__inner">
+      <a href="../6am/" class="nav__logo">Fit<span>.</span>Physio<span>.</span>Katrin</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="gwd-hero">
+  <div class="container">
+    <div class="gwd-check" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    </div>
+    <h1>Du bist dabei!</h1>
+    <p class="gwd-hero__sub">Deine E-Mail-Adresse ist bestätigt, du nimmst am Gewinnspiel teil. Danke fürs Mitmachen!</p>
+  </div>
+</section>
+
+<!-- ── NÄCHSTE SCHRITTE ── -->
+<div class="container">
+  <div class="gwd-card">
+    <div class="gwd-step">
+      <div class="gwd-step__icon">🎁</div>
+      <div>
+        <h2>Auslosung am 14.12.</h2>
+        <p>Am <strong>Montag, 14.12.</strong>, wird ausgelost, die Gewinner hören direkt von uns.</p>
+      </div>
+    </div>
+    <div class="gwd-step">
+      <div class="gwd-step__icon">📞</div>
+      <div>
+        <h2>Wir melden uns bei dir</h2>
+        <p>In den nächsten Tagen meldet sich jemand aus meinem Team bei dir. Dann geht es darum, was du dir für das neue Jahr vornimmst und ob der 6AM Club oder der Inner Circle dazu passt. <strong>Geh also ran, wenn eine unbekannte Nummer anruft.</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── APP ── -->
+<section class="gwd-app">
+  <div class="container">
+    <div class="gwd-app__grid">
+      <div class="gwd-app__phone">
+        <img src="../app/images/app-workouts.jpg" alt="Die App von Fit Physio Katrin" loading="lazy">
+      </div>
+      <div>
+        <div class="trainer__label"><span>Die App</span></div>
+        <h2>Hast du eigentlich schon die App?</h2>
+        <p>Hast du eigentlich schon die App von Fit Physio Katrin? Dann lad sie dir jetzt runter.</p>
+        <div class="gwd-stores">
+          <a class="gwd-store" href="https://apps.apple.com/de/app/fitbuddy-by-katrin/id6774518433" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.27-.87-2.29-3.46zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.22z"/></svg>
+            <span><span class="gwd-store__small">App für iPhone</span><span class="gwd-store__big">App Store</span></span>
+          </a>
+          <a class="gwd-store" href="https://play.google.com/store/apps/details?id=com.fitphysiokatrin.fitbuddy" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.3c-.23.24-.36.62-.36 1.1v17.2c0 .48.13.86.37 1.1l.06.05 9.64-9.64v-.22L3.66 2.25l-.06.05zM16.52 15.33l-3.21-3.22v-.22l3.21-3.22.07.04 3.81 2.16c1.09.62 1.09 1.63 0 2.25l-3.81 2.17-.07.04zM16.59 15.29L13.31 12l-9.7 9.7c.36.38.95.43 1.62.05l11.36-6.46M16.59 8.71L5.23 2.25c-.67-.38-1.26-.33-1.62.05l9.7 9.7 3.28-3.29z"/></svg>
+            <span><span class="gwd-store__small">App für Android</span><span class="gwd-store__big">Google Play</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div class="footer__logo">Fit<span>.</span>Physio<span>.</span>Katrin</div>
+      <nav class="footer__links" aria-label="Footer-Navigation">
+        <a href="../gewinnspiel-teilnahmebedingungen/">Teilnahmebedingungen</a>
+        <a href="../impressum/">Impressum</a>
+        <a href="../datenschutz/">Datenschutz</a>
+        <a href="mailto:katrin@katrin-fit.net">Kontakt</a>
+      </nav>
+      <p class="footer__copy">© 2026 Fit.Physio.Katrin · HL Geniusmind Ltd</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/script.js" defer></script>
+</body>
+</html>
