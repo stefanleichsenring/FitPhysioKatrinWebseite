@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gewinnspiel – Gewinne deinen Platz im Inner Circle | Fit.Physio.Katrin</title>
+  <meta name="description" content="Drei Gewinne, 1.647 € Gesamtwert: ein Platz im Inner Circle, zwei Monate und ein Monat 6AM Club. Teilnahme bis Sonntag, 13.12.2026, 23:59 Uhr.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://fitphysiokatrin.com/gewinnspiel">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gewinne deinen Platz im Inner Circle">
+  <meta property="og:description" content="Drei Gewinne, 1.647 € Gesamtwert. Nur bis Sonntag, 13.12., 23:59 Uhr.">
+  <meta property="og:url" content="https://fitphysiokatrin.com/gewinnspiel">
+  <meta property="og:image" content="https://fitphysiokatrin.com/gewinnspiel/images/katrin-hero.jpg">
+  <meta property="og:site_name" content="Fit.Physio.Katrin">
+
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  <style>
+    /* ── Platzhalter, die Katrin noch füllt (gelb wie im Briefing) ── */
+    .tbd {
+      background: #FFE7A3; color: #5a4300 !important;
+      padding: 1px 6px; border-radius: 4px;
+      box-decoration-break: clone; -webkit-box-decoration-break: clone;
+    }
+
+    .gw-label {
+      display: inline-block; margin-bottom: 14px;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--red);
+    }
+
+    /* ── HERO ── */
+    .gw-hero .hero__headline { font-size: clamp(2.4rem, 5vw, 3.9rem); }
+    .gw-hero .btn--large { padding: 18px 30px; }
+    .gw-hero__img { position: relative; }
+    .gw-hero__img img {
+      width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 30%;
+      border-radius: 24px; box-shadow: 0 24px 80px rgba(0,0,0,0.45);
+    }
+    .gw-value-bubble {
+      position: absolute; left: -24px; bottom: 32px;
+      background: var(--red); color: #fff; border-radius: 20px;
+      padding: 16px 22px; text-align: center;
+      box-shadow: 0 12px 40px rgba(210,35,78,0.5);
+    }
+    .gw-value-bubble__num { font-size: 1.9rem; font-weight: 800; line-height: 1; }
+    .gw-value-bubble__label { font-size: 0.78rem; opacity: 0.9; margin-top: 4px; }
+
+    .gw-countdown {
+      display: flex; gap: 12px; margin-top: 48px; padding-top: 36px;
+      border-top: 1px solid rgba(255,255,255,0.1); align-items: center; flex-wrap: wrap;
+    }
+    .gw-countdown__label {
+      font-size: 0.85rem; font-weight: 600; color: rgba(255,255,255,0.55);
+      width: 100%; margin-bottom: 4px;
+    }
+    .gw-countdown__box {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 10px 14px; min-width: 70px; text-align: center;
+    }
+    .gw-countdown__num { font-size: 1.6rem; font-weight: 800; color: #fff; line-height: 1; font-variant-numeric: tabular-nums; }
+    .gw-countdown__unit { font-size: 0.72rem; color: rgba(255,255,255,0.5); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* ── EINSTIEG ── */
+    .gw-intro { max-width: 720px; margin: 0 auto; text-align: center; }
+    .gw-intro p { margin-bottom: 18px; font-size: clamp(1.05rem, 1.6vw, 1.2rem); line-height: 1.75; }
+    .gw-intro p:last-child { margin-bottom: 0; }
+    .gw-intro strong { color: var(--navy); }
+
+    /* ── PROGRAMME (6AM Club / Inner Circle) ── */
+    .gw-programs { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .gw-program {
+      background: #fff; border: 1px solid #eee; border-radius: 20px;
+      padding: 40px 36px; box-shadow: 0 2px 16px rgba(44,59,73,0.06);
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s;
+    }
+    .gw-program:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(210,35,78,0.2); }
+    .gw-program--featured { border: 2px solid var(--red); box-shadow: 0 8px 48px rgba(210,35,78,0.12); }
+    .gw-program__icon {
+      width: 56px; height: 56px; border-radius: 14px; margin-bottom: 20px;
+      background: linear-gradient(135deg, rgba(210,35,78,0.12), rgba(210,35,78,0.05));
+      display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+    }
+    .gw-program h3 { color: var(--navy); margin-bottom: 14px; }
+    .gw-program > p { font-size: 1rem; color: #555; line-height: 1.7; margin-bottom: 22px; }
+    .gw-program__benefits-title { font-size: 0.85rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .gw-checklist { list-style: none; }
+    .gw-checklist li {
+      display: flex; gap: 10px; align-items: flex-start;
+      padding: 9px 0; font-size: 0.97rem; color: #555; border-bottom: 1px solid #f3f3f3;
+    }
+    .gw-checklist li:last-child { border-bottom: none; }
+    .gw-checklist li::before { content: '✓'; color: var(--red); font-weight: 800; flex-shrink: 0; }
+
+    /* ── PREISE ── */
+    .gw-prizes { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 24px; align-items: stretch; }
+    .gw-prize {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px; padding: 36px 28px; text-align: center; position: relative;
+      transition: background 0.3s, border-color 0.3s, transform 0.3s var(--ease);
+    }
+    .gw-prize:hover { background: rgba(210,35,78,0.08); border-color: rgba(210,35,78,0.3); transform: translateY(-4px); }
+    .gw-prize--main {
+      background: linear-gradient(160deg, rgba(210,35,78,0.22), rgba(210,35,78,0.06));
+      border: 2px solid var(--red);
+    }
+    .gw-prize__place {
+      width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 18px;
+      background: rgba(255,255,255,0.08); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 800;
+    }
+    .gw-prize--main .gw-prize__place { background: var(--red); box-shadow: 0 4px 20px rgba(210,35,78,0.5); }
+    .gw-prize h3 { color: #fff; font-size: 1.2rem; margin-bottom: 10px; }
+    .gw-prize__value { font-size: 2.2rem; font-weight: 800; color: #fff; line-height: 1; margin: 18px 0 6px; }
+    .gw-prize__value-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.08em; }
+    .gw-prize__note { font-size: 0.9rem !important; color: rgba(255,255,255,0.7) !important; margin-top: 14px; }
+    .gw-prizes__total { text-align: center; margin-top: 36px; }
+
+    /* ── TESTIMONIALS ── */
+    .gw-testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .gw-testimonial {
+      background: #fff; border: 1px solid #eee; border-radius: 20px; padding: 32px 28px;
+      box-shadow: 0 2px 16px rgba(44,59,73,0.06); display: flex; flex-direction: column;
+    }
+    .gw-testimonial__stars { color: #FFB800; letter-spacing: 3px; margin-bottom: 16px; }
+    .gw-testimonial__quote { font-size: 1rem; font-style: italic; line-height: 1.7; color: #444; flex: 1; margin-bottom: 22px; }
+    .gw-testimonial__author { display: flex; align-items: center; gap: 12px; }
+    .gw-testimonial__avatar {
+      width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0; object-fit: cover;
+      background: #FFE7A3; display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; color: #5a4300; text-align: center; line-height: 1.1;
+    }
+    .gw-testimonial__name { font-weight: 700; color: var(--navy); font-size: 0.95rem; }
+    .gw-testimonial__role { font-size: 0.8rem; color: #999; }
+
+    /* ── FORMULAR ── */
+    .gw-form-section {
+      background: linear-gradient(150deg, var(--navy) 0%, #1e2d3d 60%, #12202e 100%);
+      padding: 96px 0; position: relative; overflow: hidden;
+    }
+    .gw-form-section::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 20% 30%, rgba(210,35,78,0.15) 0%, transparent 55%);
+    }
+    .gw-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; position: relative; }
+    .gw-form-intro h2 { color: #fff; margin-bottom: 18px; }
+    .gw-form-intro > p { color: rgba(255,255,255,0.75); margin-bottom: 32px; }
+    .gw-form-recap { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .gw-form-recap li {
+      display: flex; align-items: center; gap: 14px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 14px 18px; color: #fff; font-weight: 600; font-size: 0.95rem;
+    }
+    .gw-form-recap li span:first-child {
+      width: 32px; height: 32px; border-radius: 50%; background: rgba(210,35,78,0.25);
+      display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 800; flex-shrink: 0;
+    }
+    .gw-form-recap li em { font-style: normal; font-weight: 400; color: rgba(255,255,255,0.55); margin-left: auto; white-space: nowrap; }
+
+    .gw-form {
+      background: #fff; border-radius: 24px; padding: 40px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.4);
+    }
+    .gw-form h3 { color: var(--navy); font-size: 1.5rem; margin-bottom: 6px; }
+    .gw-form__lead { font-size: 0.95rem; color: #666; margin-bottom: 26px; }
+    .gw-field { margin-bottom: 16px; }
+    .gw-field label {
+      display: block; font-size: 0.78rem; font-weight: 700; color: var(--navy);
+      text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;
+    }
+    .gw-field label .req { color: var(--red); }
+    .gw-field input {
+      width: 100%; font: inherit; font-size: 1rem; color: var(--text-dark);
+      padding: 13px 15px; border: 1.5px solid #e0e0e0; border-radius: 10px;
+      background: #fff; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .gw-field input:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 4px rgba(44,59,73,0.08); }
+    .gw-field input.has-error { border-color: var(--red); }
+    .gw-field__error, .gw-check__error { display: none; font-size: 0.8rem; color: var(--red); margin-top: 6px; font-weight: 600; }
+    .has-error ~ .gw-field__error, .gw-check.has-error .gw-check__error { display: block; }
+
+    .gw-check { display: flex; gap: 12px; align-items: flex-start; margin: 18px 0 0; flex-wrap: wrap; }
+    .gw-check input {
+      appearance: none; -webkit-appearance: none; flex-shrink: 0;
+      width: 22px; height: 22px; margin-top: 1px; border: 1.5px solid #cfcfcf; border-radius: 6px;
+      background: #fff; cursor: pointer; display: grid; place-content: center; transition: background 0.15s, border-color 0.15s;
+    }
+    .gw-check input::after {
+      content: ''; width: 11px; height: 6px; border-left: 2.5px solid #fff; border-bottom: 2.5px solid #fff;
+      transform: rotate(-45deg) translate(1px, -1px); opacity: 0;
+    }
+    .gw-check input:checked { background: var(--navy); border-color: var(--navy); }
+    .gw-check input:checked::after { opacity: 1; }
+    .gw-check input:focus-visible { outline: 3px solid rgba(44,59,73,0.25); outline-offset: 2px; }
+    .gw-check.has-error input { border-color: var(--red); }
+    .gw-check label { flex: 1; font-size: 0.88rem; line-height: 1.55; color: #555; cursor: pointer; }
+    .gw-check label a { color: var(--navy); text-decoration: underline; font-weight: 600; }
+    .gw-check__tag { font-size: 0.72rem; font-weight: 700; color: #999; text-transform: uppercase; letter-spacing: 0.06em; }
+    .gw-check__error { width: 100%; padding-left: 34px; margin-top: 0; }
+
+    .gw-submit { width: 100%; margin-top: 26px; font-size: 1.1rem; padding: 18px 32px; }
+    .gw-submit[disabled] { opacity: 0.6; cursor: wait; transform: none; }
+    .gw-form__error {
+      display: none; margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+      background: #fdeaee; color: var(--red-dark); font-size: 0.88rem; font-weight: 600;
+    }
+    .gw-form__dev {
+      margin-bottom: 18px; padding: 10px 14px; border-radius: 10px;
+      background: #FFE7A3; color: #5a4300; font-size: 0.8rem; line-height: 1.45;
+    }
+    .gw-form__closed { display: none; text-align: center; padding: 24px 0; }
+    .gw-form__closed h3 { margin-bottom: 10px; }
+    .gw-form__closed p { font-size: 1rem; color: #555; }
+    .gw-form.is-closed form { display: none; }
+    .gw-form.is-closed .gw-form__closed { display: block; }
+
+    .gw-smallprint {
+      max-width: 820px; margin: 48px auto 0; text-align: center; position: relative;
+      font-size: 0.8rem !important; line-height: 1.65; color: rgba(255,255,255,0.45) !important;
+    }
+
+    .footer__links { flex-wrap: wrap; justify-content: center; gap: 10px 24px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .gw-hero__img { max-width: 420px; margin: 0 auto; }
+      .gw-value-bubble { left: 12px; bottom: 20px; }
+      .gw-countdown { justify-content: center; }
+      .gw-countdown__label { text-align: center; }
+      .gw-programs, .gw-prizes, .gw-testimonials, .gw-form-grid { grid-template-columns: 1fr; }
+      .gw-prizes { max-width: 460px; margin: 0 auto; }
+      .gw-form-grid { gap: 40px; }
+    }
+    @media (max-width: 640px) {
+      .gw-program { padding: 32px 24px; }
+      .gw-form { padding: 28px 22px; border-radius: 20px; }
+      .gw-form-section { padding: 72px 0; }
+      .gw-countdown__box { min-width: 62px; padding: 8px 10px; }
+      .gw-countdown__num { font-size: 1.35rem; }
+      .gw-form-recap li em { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="nav" aria-label="Hauptnavigation">
+  <div class="container">
+    <div class="nav__inner">
+      <a href="../6am/" class="nav__logo">Fit<span>.</span>Physio<span>.</span>Katrin</a>
+      <ul class="nav__links">
+        <li><a href="#programme">6AM Club &amp; Inner Circle</a></li>
+        <li><a href="#gewinne">Gewinne</a></li>
+        <li><a href="#katrin">Über Katrin</a></li>
+        <li><a href="#teilnehmen" class="nav__cta">Jetzt teilnehmen</a></li>
+      </ul>
+      <button class="nav__hamburger" aria-label="Menü öffnen" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="nav__mobile" role="dialog" aria-label="Mobilmenü">
+  <a href="#programme">6AM Club &amp; Inner Circle</a>
+  <a href="#gewinne">Gewinne</a>
+  <a href="#katrin">Über Katrin</a>
+  <a href="#teilnehmen" style="color:#D2234E;font-size:1.2rem;">Jetzt teilnehmen →</a>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero gw-hero" id="top">
+  <div class="container">
+    <div class="hero__grid">
+      <div class="hero__text">
+        <div class="hero__eyebrow">Gewinnspiel · 07.–13. Dezember</div>
+        <h1 class="hero__headline fade-up">
+          Gewinne deinen Platz im <em>Inner Circle</em>
+        </h1>
+        <p class="hero__sub fade-up fade-up-delay-1">
+          Drei Gewinne, 1.647&nbsp;€ Gesamtwert. Nur bis Sonntag, 13.12., 23:59&nbsp;Uhr.
+        </p>
+        <div class="hero__actions fade-up fade-up-delay-2">
+          <a href="#teilnehmen" class="btn btn--primary btn--large">Jetzt teilnehmen</a>
+          <a href="#gewinne" class="btn btn--outline btn--large">Das kannst du gewinnen</a>
+        </div>
+        <div class="gw-countdown fade-up fade-up-delay-3" id="countdown" aria-live="off">
+          <div class="gw-countdown__label" id="countdown-label">Teilnahme endet in</div>
+          <div class="gw-countdown__box"><div class="gw-countdown__num" data-cd="d">–</div><div class="gw-countdown__unit">Tage</div></div>
+          <div class="gw-countdown__box"><div class="gw-countdown__num" data-cd="h">–</div><div class="gw-countdown__unit">Std.</div></div>
+          <div class="gw-countdown__box"><div class="gw-countdown__num" data-cd="m">–</div><div class="gw-countdown__unit">Min.</div></div>
+          <div class="gw-countdown__box"><div class="gw-countdown__num" data-cd="s">–</div><div class="gw-countdown__unit">Sek.</div></div>
+        </div>
+      </div>
+
+      <div class="gw-hero__img fade-up fade-up-delay-2">
+        <img src="images/katrin-hero.jpg" alt="Katrin, Physiotherapeutin und Gründerin des 6AM Club" loading="eager">
+        <div class="gw-value-bubble">
+          <div class="gw-value-bubble__num">1.647&nbsp;€</div>
+          <div class="gw-value-bubble__label">Gesamtwert</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EINSTIEG ── -->
+<section class="section">
+  <div class="container">
+    <div class="gw-intro">
+      <p class="fade-up">Du willst morgens nicht mehr gegen dich selbst kämpfen, sondern mit Energie in den Tag starten? Genau dafür gibt es den <strong>6AM Club</strong>, und für alle, die tiefer gehen wollen, den <strong>Inner Circle</strong>.</p>
+      <p class="fade-up fade-up-delay-1">Zum Start des neuen Inner Circle verlose ich drei Gewinne. Der erste Preis ist ein Platz im Inner Circle. <span class="tbd">[Katrin: ein Satz, was sich für die Teilnehmer verändert]</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ── 6AM CLUB & INNER CIRCLE ── -->
+<section class="section section--gray" id="programme">
+  <div class="container">
+    <div class="gw-programs">
+      <div class="gw-program fade-up">
+        <div class="gw-program__icon">☀️</div>
+        <span class="gw-label">Was ist der 6AM Club?</span>
+        <h3>Dein Live-Training am Morgen</h3>
+        <p><span class="tbd">[Katrin: zwei bis drei Sätze. Was ist der 6AM Club, wie läuft er ab, für wen ist er gedacht?]</span></p>
+        <div class="gw-program__benefits-title">Das hast du davon:</div>
+        <ul class="gw-checklist">
+          <li><span class="tbd">[Nutzen 1, zum Beispiel eine feste Morgenroutine]</span></li>
+          <li><span class="tbd">[Nutzen 2]</span></li>
+          <li><span class="tbd">[Nutzen 3]</span></li>
+        </ul>
+      </div>
+
+      <div class="gw-program gw-program--featured fade-up fade-up-delay-1">
+        <div class="gw-program__icon">⭐</div>
+        <span class="gw-label">Was ist der Inner Circle?</span>
+        <h3>Für alle, die tiefer gehen wollen</h3>
+        <p><span class="tbd">[Katrin: zwei bis drei Sätze. Was ist der Inner Circle, wie lange läuft er, was unterscheidet ihn vom 6AM Club?]</span></p>
+        <div class="gw-program__benefits-title">Das hast du davon:</div>
+        <ul class="gw-checklist">
+          <li><span class="tbd">[Nutzen 1]</span></li>
+          <li><span class="tbd">[Nutzen 2]</span></li>
+          <li><span class="tbd">[Nutzen 3]</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GEWINNE ── -->
+<section class="section section--dark" id="gewinne">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:0 auto 56px;">
+      <span class="gw-label">Das kannst du gewinnen</span>
+      <h2 class="fade-up">Drei Gewinne für deinen Start ins neue Jahr</h2>
+    </div>
+    <div class="gw-prizes">
+      <div class="gw-prize gw-prize--main fade-up">
+        <div class="gw-prize__place">1.</div>
+        <h3>Ein Platz im Inner Circle</h3>
+        <div class="gw-prize__value">1.500&nbsp;€</div>
+        <div class="gw-prize__value-label">Wert</div>
+        <p class="gw-prize__note">Start am <span class="tbd">11.01.2027</span></p>
+      </div>
+      <div class="gw-prize fade-up fade-up-delay-1">
+        <div class="gw-prize__place">2.</div>
+        <h3>Zwei Monate 6AM Club</h3>
+        <div class="gw-prize__value">98&nbsp;€</div>
+        <div class="gw-prize__value-label">Wert</div>
+      </div>
+      <div class="gw-prize fade-up fade-up-delay-2">
+        <div class="gw-prize__place">3.</div>
+        <h3>Ein Monat 6AM Club</h3>
+        <div class="gw-prize__value">49&nbsp;€</div>
+        <div class="gw-prize__value-label">Wert</div>
+      </div>
+    </div>
+    <div class="gw-prizes__total fade-up">
+      <a href="#teilnehmen" class="btn btn--primary btn--large">Jetzt teilnehmen</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── ÜBER KATRIN ── -->
+<section class="section trainer" id="katrin">
+  <div class="container">
+    <div class="trainer__grid">
+      <div class="fade-up">
+        <img src="images/katrin-training.jpg" alt="Katrin beim Training" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px;box-shadow:var(--shadow-lg);" loading="lazy">
+      </div>
+      <div class="fade-up fade-up-delay-2">
+        <div class="trainer__label"><span>Über Katrin</span></div>
+        <h2>Hi, ich bin Katrin</h2>
+        <p>Ich bin Katrin, Physiotherapeutin und Gründerin des 6AM Club. <span class="tbd">[zwei Sätze: Werdegang, wie viele Menschen schon dabei sind, was sie antreibt]</span></p>
+        <div class="trainer__creds">
+          <div class="trainer__cred"><span>🏥</span> Staatl. examinierte Physiotherapeutin</div>
+          <div class="trainer__cred"><span>☀️</span> Gründerin des 6AM Club</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="section section--gray">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:0 auto 56px;">
+      <span class="gw-label">Das sagen Mitglieder</span>
+      <h2 class="fade-up">Echte Stimmen aus dem Club</h2>
+    </div>
+    <div class="gw-testimonials">
+      <div class="gw-testimonial fade-up">
+        <div class="gw-testimonial__stars">★★★★★</div>
+        <p class="gw-testimonial__quote"><span class="tbd">[Testimonial 1: ein bis zwei Sätze]</span></p>
+        <div class="gw-testimonial__author">
+          <div class="gw-testimonial__avatar">Foto</div>
+          <div><div class="gw-testimonial__name"><span class="tbd">[Name]</span></div><div class="gw-testimonial__role">6AM Club Mitglied</div></div>
+        </div>
+      </div>
+      <div class="gw-testimonial fade-up fade-up-delay-1">
+        <div class="gw-testimonial__stars">★★★★★</div>
+        <p class="gw-testimonial__quote"><span class="tbd">[Testimonial 2: ein bis zwei Sätze]</span></p>
+        <div class="gw-testimonial__author">
+          <div class="gw-testimonial__avatar">Foto</div>
+          <div><div class="gw-testimonial__name"><span class="tbd">[Name]</span></div><div class="gw-testimonial__role">6AM Club Mitglied</div></div>
+        </div>
+      </div>
+      <div class="gw-testimonial fade-up fade-up-delay-2">
+        <div class="gw-testimonial__stars">★★★★★</div>
+        <p class="gw-testimonial__quote"><span class="tbd">[Testimonial 3: ein bis zwei Sätze]</span></p>
+        <div class="gw-testimonial__author">
+          <div class="gw-testimonial__avatar">Foto</div>
+          <div><div class="gw-testimonial__name"><span class="tbd">[Name]</span></div><div class="gw-testimonial__role">Inner Circle Mitglied</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FORMULAR ── -->
+<section class="gw-form-section" id="teilnehmen">
+  <div class="container">
+    <div class="gw-form-grid">
+      <div class="gw-form-intro fade-up">
+        <span class="gw-label">Gewinnspiel</span>
+        <h2>Jetzt teilnehmen</h2>
+        <p>Trag dich ein, und du bist in der Verlosung. Die Gewinner benachrichtigen wir am Montag, 14.12.2026.</p>
+        <ul class="gw-form-recap">
+          <li><span>1</span> Ein Platz im Inner Circle <em>1.500 €</em></li>
+          <li><span>2</span> Zwei Monate 6AM Club <em>98 €</em></li>
+          <li><span>3</span> Ein Monat 6AM Club <em>49 €</em></li>
+        </ul>
+      </div>
+
+      <div class="gw-form fade-up fade-up-delay-1" id="gw-form-box">
+        <div class="gw-form__closed">
+          <h3>Das Gewinnspiel ist beendet</h3>
+          <p>Vielen Dank fürs Mitmachen! Die Gewinner wurden am 14.12.2026 ausgelost und benachrichtigt.</p>
+        </div>
+
+        <form id="gw-form" novalidate>
+          <div class="gw-form__dev" id="gw-dev-note" hidden>Vorschau: Das Formular ist noch nicht mit ActiveCampaign verbunden. Beim Absenden geht es direkt zur Danke-Seite, ohne dass Daten gespeichert werden.</div>
+
+          <h3>Jetzt teilnehmen</h3>
+          <p class="gw-form__lead">Alle Felder sind Pflicht.</p>
+
+          <div class="gw-field">
+            <label for="gw-firstname">Vorname <span class="req">*</span></label>
+            <input type="text" id="gw-firstname" name="firstname" autocomplete="given-name" required>
+            <div class="gw-field__error">Bitte gib deinen Vornamen ein.</div>
+          </div>
+          <div class="gw-field">
+            <label for="gw-email">E-Mail-Adresse <span class="req">*</span></label>
+            <input type="email" id="gw-email" name="email" autocomplete="email" inputmode="email" required>
+            <div class="gw-field__error">Bitte gib eine gültige E-Mail-Adresse ein.</div>
+          </div>
+          <div class="gw-field">
+            <label for="gw-phone">Telefonnummer <span class="req">*</span></label>
+            <input type="tel" id="gw-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+49 151 12345678" required>
+            <div class="gw-field__error">Bitte gib eine gültige Telefonnummer ein.</div>
+          </div>
+
+          <div class="gw-check">
+            <input type="checkbox" id="gw-consent-phone" name="consent_phone" value="Ja">
+            <label for="gw-consent-phone"><span class="gw-check__tag">Freiwillig</span><br>Ja, Katrins Team darf mich telefonisch oder per WhatsApp kontaktieren, um mit mir über den 6AM Club und den Inner Circle zu sprechen. Ich bin damit einverstanden und kann das jederzeit widerrufen.</label>
+          </div>
+
+          <div class="gw-check" id="gw-terms-wrap">
+            <input type="checkbox" id="gw-terms" name="terms" value="Ja" required>
+            <label for="gw-terms">Ich habe die <a href="../gewinnspiel-teilnahmebedingungen/" target="_blank" rel="noopener">Teilnahmebedingungen</a> und die <a href="../datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen. <span class="req" style="color:var(--red)">*</span></label>
+            <div class="gw-check__error">Bitte bestätige die Teilnahmebedingungen und die Datenschutzerklärung.</div>
+          </div>
+
+          <button type="submit" class="btn btn--primary gw-submit" id="gw-submit">Ja, ich will gewinnen</button>
+          <div class="gw-form__error" id="gw-form-error" role="alert"></div>
+        </form>
+      </div>
+    </div>
+
+    <p class="gw-smallprint">
+      Teilnahmezeitraum: 07.12.2026, 00:00 Uhr, bis 13.12.2026, 23:59 Uhr (deutsche Zeit). Auslosung am 14.12.2026. Teilnahme ab 18 Jahren, ohne Kaufverpflichtung. Die Gewinner werden per E-Mail und Telefon benachrichtigt. Dieses Gewinnspiel steht in keiner Verbindung zu Instagram oder Meta und wird von diesen weder gesponsert noch unterstützt.
+    </p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div class="footer__logo">Fit<span>.</span>Physio<span>.</span>Katrin</div>
+      <nav class="footer__links" aria-label="Footer-Navigation">
+        <a href="../gewinnspiel-teilnahmebedingungen/">Teilnahmebedingungen</a>
+        <a href="../impressum/">Impressum</a>
+        <a href="../datenschutz/">Datenschutz</a>
+        <a href="mailto:katrin@katrin-fit.net">Kontakt</a>
+      </nav>
+      <p class="footer__copy">© 2026 Fit.Physio.Katrin · HL Geniusmind Ltd</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/script.js" defer></script>
+<script>
+(function () {
+  /* ─────────────────────────────────────────────────────────────
+     KONFIGURATION – ActiveCampaign
+     Formular #67 "Gewinnspiel Inner Circle Dez 2026"
+       → Liste "KF|Katrin-Fit" (1) + Tag "Gewinnspiel"
+     formId / u / orId: Werte der versteckten Felder aus dem AC-Embed-Code
+     consentField: Kontaktfeld 87 "Einwilligung Telefon/WhatsApp"
+                   (wird immer mit "Ja" oder "Nein" befüllt)
+     Ist formId leer, läuft die Seite im Vorschau-Modus.
+     ───────────────────────────────────────────────────────────── */
+  var AC = {
+    endpoint: 'https://katrinfit.activehosted.com/proc.php',
+    formId: '67',
+    u: '6B117E553654A',
+    orId: '85746dfd-5fae-470e-924d-4787a24c7afd',
+    consentField: '87'
+  };
+  var THANK_YOU_URL = '../gewinnspiel-danke/';
+  var START = new Date('2026-12-07T00:00:00+01:00');
+  var END   = new Date('2026-12-14T00:00:00+01:00'); // ab hier keine Teilnahme mehr
+
+  var form    = document.getElementById('gw-form');
+  var box     = document.getElementById('gw-form-box');
+  var submit  = document.getElementById('gw-submit');
+  var errBox  = document.getElementById('gw-form-error');
+
+  if (!AC.formId) document.getElementById('gw-dev-note').hidden = false;
+
+  /* ── Countdown & Formular-Schluss ── */
+  var cdLabel = document.getElementById('countdown-label');
+  var cdNums = {};
+  document.querySelectorAll('[data-cd]').forEach(function (el) { cdNums[el.dataset.cd] = el; });
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function tick() {
+    var now = new Date();
+    if (now >= END) {
+      box.classList.add('is-closed');
+      document.getElementById('countdown').style.display = 'none';
+      return false;
+    }
+    var target = now < START ? START : END;
+    cdLabel.textContent = now < START ? 'Das Gewinnspiel startet in' : 'Teilnahme endet in';
+    var diff = Math.max(0, Math.floor((target - now) / 1000));
+    cdNums.d.textContent = Math.floor(diff / 86400);
+    cdNums.h.textContent = pad(Math.floor(diff % 86400 / 3600));
+    cdNums.m.textContent = pad(Math.floor(diff % 3600 / 60));
+    cdNums.s.textContent = pad(diff % 60);
+    return true;
+  }
+  if (tick()) { var timer = setInterval(function () { if (!tick()) clearInterval(timer); }, 1000); }
+
+  /* ── Validierung ── */
+  var fields = {
+    firstname: { el: form.firstname, ok: function (v) { return v.length > 0; } },
+    email:     { el: form.email,     ok: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); } },
+    phone:     { el: form.phone,     ok: function (v) { return v.replace(/[^\d]/g, '').length >= 6 && /^[+\d\s()\/-]+$/.test(v); } }
+  };
+  var termsWrap = document.getElementById('gw-terms-wrap');
+
+  function validateField(f) {
+    f.el.value = f.el.value.trim();
+    var valid = f.ok(f.el.value);
+    f.el.classList.toggle('has-error', !valid);
+    f.el.setAttribute('aria-invalid', valid ? 'false' : 'true');
+    return valid;
+  }
+  function validateTerms() {
+    var valid = form.terms.checked;
+    termsWrap.classList.toggle('has-error', !valid);
+    return valid;
+  }
+  Object.keys(fields).forEach(function (k) {
+    fields[k].el.addEventListener('blur', function () { if (this.value) validateField(fields[k]); });
+    fields[k].el.addEventListener('input', function () { if (this.classList.contains('has-error')) validateField(fields[k]); });
+  });
+  form.terms.addEventListener('change', validateTerms);
+
+  /* ── ActiveCampaign-Callbacks (JSONP) ── */
+  window._show_thank_you = function () { window.location.href = THANK_YOU_URL; };
+  window._show_error = function (id, message) {
+    errBox.innerHTML = message || 'Leider hat das nicht geklappt. Bitte versuch es noch einmal.';
+    errBox.style.display = 'block';
+    submit.disabled = false; submit.textContent = 'Ja, ich will gewinnen';
+  };
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    errBox.style.display = 'none';
+    if (new Date() >= END) { box.classList.add('is-closed'); return; }
+
+    var allValid = true, firstInvalid = null;
+    Object.keys(fields).forEach(function (k) {
+      if (!validateField(fields[k])) { allValid = false; firstInvalid = firstInvalid || fields[k].el; }
+    });
+    if (!validateTerms()) { allValid = false; firstInvalid = firstInvalid || form.terms; }
+    if (!allValid) { firstInvalid.focus(); return; }
+
+    submit.disabled = true; submit.textContent = 'Einen Moment …';
+
+    // Vorschau-Modus: noch keine AC-Verknüpfung
+    if (!AC.formId) { window.location.href = THANK_YOU_URL; return; }
+
+    var params = [
+      ['u', AC.u || AC.formId], ['f', AC.formId], ['s', ''], ['c', '0'], ['m', '0'],
+      ['act', 'sub'], ['v', '2'], ['or', AC.orId],
+      ['firstname', form.firstname.value],
+      ['email', form.email.value],
+      ['phone', form.phone.value]
+    ];
+    if (AC.consentField) {
+      params.push(['field[' + AC.consentField + ']', form.consent_phone.checked ? 'Ja' : 'Nein']);
+    }
+    var qs = params.map(function (p) { return p[0] + '=' + encodeURIComponent(p[1]); }).join('&');
+
+    var script = document.createElement('script');
+    script.charset = 'utf-8';
+    script.src = AC.endpoint + '?' + qs + '&jsonp=true';
+    script.onerror = function () { window._show_error(AC.formId); };
+    document.head.appendChild(script);
+  });
+})();
+</script>
+
+</body>
+</html>
