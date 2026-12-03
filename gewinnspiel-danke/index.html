@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Du bist dabei! – Gewinnspiel | Fit.Physio.Katrin</title>
+  <title>Danke für deine Teilnahme – Gewinnspiel | Fit.Physio.Katrin</title>
   <meta name="description" content="Danke für deine Teilnahme am Gewinnspiel. Am Montag, 14.12., wird ausgelost.">
   <meta name="robots" content="noindex, nofollow">
 
@@ -49,6 +49,13 @@
     .gwd-step h2 { font-size: 1.15rem; color: var(--navy); margin-bottom: 6px; letter-spacing: -0.01em; }
     .gwd-step p { font-size: 1rem; line-height: 1.7; color: #555; }
     .gwd-step strong { color: var(--navy); }
+    [hidden] { display: none !important; }
+    .gwd-step--alert {
+      background: rgba(210,35,78,0.06); border: 2px solid var(--red) !important;
+      border-radius: 16px; padding: 22px !important; margin-bottom: 8px;
+    }
+    .gwd-step--alert strong { color: var(--red); }
+    .gwd-step__hint { font-size: 0.88rem !important; color: #888 !important; margin-top: 8px; }
 
     .gwd-app { padding: 96px 0; }
     .gwd-app__grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; align-items: center; max-width: 920px; margin: 0 auto; }
@@ -103,19 +110,29 @@
     <div class="gwd-check" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
     </div>
-    <h1>Du bist dabei!</h1>
-    <p class="gwd-hero__sub">Danke für deine Teilnahme am Gewinnspiel.</p>
+    <h1 data-state="pending">Fast geschafft!</h1>
+    <p class="gwd-hero__sub" data-state="pending">Nur noch ein Klick: Bestätige deine E-Mail-Adresse.</p>
+    <h1 data-state="confirmed" hidden>Du bist dabei!</h1>
+    <p class="gwd-hero__sub" data-state="confirmed" hidden>Deine E-Mail-Adresse ist bestätigt. Danke für deine Teilnahme am Gewinnspiel.</p>
   </div>
 </section>
 
 <!-- ── NÄCHSTE SCHRITTE ── -->
 <div class="container">
   <div class="gwd-card">
-    <div class="gwd-step">
+    <div class="gwd-step gwd-step--alert" data-state="pending">
       <div class="gwd-step__icon">📬</div>
       <div>
-        <h2>Schau in dein Postfach</h2>
-        <p>Schau in dein Postfach, dort liegt deine Bestätigung. Am <strong>Montag, 14.12.</strong>, wird ausgelost, die Gewinner hören direkt von uns.</p>
+        <h2>Bestätige jetzt deine E-Mail</h2>
+        <p>Wir haben dir gerade eine E-Mail geschickt. Klick dort auf den Bestätigungslink. <strong>Bestätige jetzt deine E-Mail, sonst bist du nicht in der Verlosung.</strong></p>
+        <p class="gwd-step__hint">Keine Mail da? Schau auch im Spam- oder Werbung-Ordner nach.</p>
+      </div>
+    </div>
+    <div class="gwd-step">
+      <div class="gwd-step__icon">🎁</div>
+      <div>
+        <h2>Auslosung am 14.12.</h2>
+        <p>Am <strong>Montag, 14.12.</strong>, wird ausgelost, die Gewinner hören direkt von uns.</p>
       </div>
     </div>
     <div class="gwd-step">
@@ -171,5 +188,12 @@
 </footer>
 
 <script src="../assets/js/script.js" defer></script>
+<script>
+  // Nach Klick auf den Bestätigungslink leitet ActiveCampaign auf ?bestaetigt=1 weiter
+  if (/[?&]bestaetigt=1/.test(location.search)) {
+    document.querySelectorAll('[data-state="pending"]').forEach(function (el) { el.hidden = true; });
+    document.querySelectorAll('[data-state="confirmed"]').forEach(function (el) { el.hidden = false; });
+  }
+</script>
 </body>
 </html>
