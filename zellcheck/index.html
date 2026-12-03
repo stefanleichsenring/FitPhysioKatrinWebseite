@@ -374,11 +374,7 @@
           </label>
           <label class="zc-check">
             <input type="checkbox" name="zoom" required>
-            <span>Ich bin einverstanden, dass das Auswertungsgespräch per Zoom stattfindet und das Team von Fit.Physio.Katrin (Katrin oder Stefan) dafür mein Testergebnis einsehen und mit mir besprechen darf. <a href="einwilligungen/#zoom" target="_blank" rel="noopener">Mehr dazu</a></span>
-          </label>
-          <label class="zc-check">
-            <input type="checkbox" name="widerruf" required>
-            <span>Ich möchte, dass mit der Leistung vor Ablauf der Widerrufsfrist begonnen wird. Mir ist bekannt, dass mein Widerrufsrecht mit vollständiger Erbringung der Leistung erlischt. <a href="einwilligungen/#widerruf" target="_blank" rel="noopener">Mehr dazu</a></span>
+            <span>Ich bin einverstanden, dass das Auswertungsgespräch per Zoom stattfindet und das Team von Fit.Physio.Katrin dafür mein Testergebnis einsehen und mit mir besprechen darf. <a href="einwilligungen/#zoom" target="_blank" rel="noopener">Mehr dazu</a></span>
           </label>
 
           <button type="button" class="zc-btn zc-btn--block" id="zc-checkout" aria-disabled="true">
@@ -663,8 +659,8 @@
 <script src="../assets/js/script.js" defer></script>
 <script>
   (function () {
-    // TODO: CopeCart-Checkout-Link eintragen, sobald das Produkt freigegeben ist
-    var CHECKOUT_URL = '';
+    // CopeCart-Checkout
+    var CHECKOUT_URL = 'https://copecart.com/products/5027963c/checkout';
 
     var form = document.getElementById('bestellen');
     var btn = document.getElementById('zc-checkout');
@@ -685,7 +681,7 @@
     btn.addEventListener('click', function (e) {
       e.preventDefault();
       if (!allChecked()) {
-        err.textContent = 'Bitte bestätige alle drei Punkte, um fortzufahren.';
+        err.textContent = 'Bitte bestätige beide Punkte, um fortzufahren.';
         err.style.display = 'block';
         for (var i = 0; i < boxes.length; i++) { if (!boxes[i].checked) { boxes[i].focus(); break; } }
         return;
