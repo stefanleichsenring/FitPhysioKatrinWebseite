@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dein Zellcheck ist da – nächste Schritte | Fit.Physio.Katrin</title>
+  <meta name="description" content="Dein Zellcheck ist angekommen. So schickst du deine Probe ans Labor und deinen Code an uns.">
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  <style>
+    :root {
+      --zc-navy: #2C3B49;
+      --zc-red: #D2234E;
+      --zc-red-dark: #A01838;
+      --zc-red-tint: #FBEFF2;
+      --zc-green: #2E9E5B;
+      --zc-green-tint: #EAF6EF;
+      --zc-gray: #F3F4F5;
+      --zc-border: #DADDE0;
+      --zc-muted: rgba(44, 59, 73, 0.62);
+      --zc-heading: 'Playfair Display', Georgia, serif;
+      --zc-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    body { font-family: var(--zc-body); color: var(--zc-navy); background: var(--zc-gray); }
+    h1, h2, h3 { font-family: var(--zc-heading); font-weight: 800; letter-spacing: -0.01em; color: var(--zc-navy); }
+    p { font-family: var(--zc-body); color: var(--zc-navy); }
+
+    .zc-container { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── HEADER ── */
+    .zc-header { padding: 32px 0 8px; text-align: center; }
+    .zc-header a { font-family: var(--zc-body); font-weight: 800; font-size: 1.1rem; color: var(--zc-navy); text-decoration: none; }
+    .zc-header a span { color: var(--zc-red); }
+
+    /* ── HERO ── */
+    .zc-hero { text-align: center; padding: 32px 0 40px; }
+    .zc-hero__icon {
+      width: 72px; height: 72px; border-radius: 50%; background: var(--zc-green); color: #fff;
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 22px;
+      box-shadow: 0 10px 24px rgba(46, 158, 91, 0.28);
+    }
+    .zc-hero__icon svg { width: 36px; height: 36px; }
+    .zc-hero h1 { font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.15; margin-bottom: 14px; }
+    .zc-hero p { font-size: 1.08rem; line-height: 1.65; max-width: 520px; margin: 0 auto; }
+
+    /* ── STEPS ── */
+    .zc-steps-title {
+      font-size: 0.85rem; font-weight: 800; color: var(--zc-red);
+      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 18px;
+    }
+    .zc-steps { list-style: none; position: relative; margin: 0; padding: 0; }
+    .zc-step { position: relative; display: grid; grid-template-columns: 48px 1fr; gap: 18px; padding-bottom: 18px; }
+    .zc-step:not(:last-child)::before {
+      content: ''; position: absolute; left: 23px; top: 48px; bottom: 0; width: 2px;
+      background: repeating-linear-gradient(180deg, var(--zc-border) 0 6px, transparent 6px 11px);
+    }
+    .zc-step--done:not(:last-child)::before { background: var(--zc-green); }
+
+    .zc-step__marker {
+      width: 48px; height: 48px; border-radius: 50%; background: #fff; border: 2px solid var(--zc-border);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1rem; color: var(--zc-muted); position: relative; z-index: 1;
+    }
+    .zc-step__marker svg { width: 24px; height: 24px; }
+    .zc-step--done .zc-step__marker { background: var(--zc-green); border-color: var(--zc-green); color: #fff; }
+    .zc-step--current .zc-step__marker { background: var(--zc-red); border-color: var(--zc-red); color: #fff; box-shadow: 0 0 0 6px rgba(210, 35, 78, 0.15); }
+
+    .zc-step__card {
+      background: #fff; border: 1px solid var(--zc-border); border-radius: 14px; padding: 18px 22px;
+    }
+    .zc-step--done .zc-step__card { background: var(--zc-green-tint); border-color: transparent; }
+    .zc-step--current .zc-step__card {
+      border: 2px solid var(--zc-red); box-shadow: 0 10px 30px rgba(210, 35, 78, 0.12); padding: 22px 24px;
+    }
+    .zc-step--upcoming .zc-step__card { opacity: 0.9; }
+
+    .zc-step__badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      border-radius: 999px; padding: 4px 10px; margin-bottom: 10px;
+    }
+    .zc-step--done .zc-step__badge { background: var(--zc-green); color: #fff; }
+    .zc-step--current .zc-step__badge { background: var(--zc-red); color: #fff; }
+
+    .zc-step h2 { font-size: 1.2rem; line-height: 1.3; margin-bottom: 6px; }
+    .zc-step--current h2 { font-size: 1.35rem; }
+    .zc-step p { font-size: 0.98rem; line-height: 1.65; }
+    .zc-step p + p { margin-top: 8px; }
+
+    .zc-step__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .zc-btn-small {
+      display: inline-flex; align-items: center; gap: 8px; font-family: var(--zc-body); font-weight: 800; font-size: 0.92rem;
+      padding: 10px 16px; border-radius: 8px; text-decoration: none; border: 1.5px solid var(--zc-navy); color: var(--zc-navy); background: #fff;
+    }
+    .zc-btn-small:hover { background: var(--zc-navy); color: #fff; }
+    .zc-btn-small svg { width: 18px; height: 18px; }
+
+
+    /* ── DANKE 3: Unterschritte, Video, Buttons ── */
+    .zc-sub { list-style: none; margin: 14px 0 4px; padding: 0; counter-reset: sub; }
+    .zc-sub li { position: relative; padding: 0 0 12px 40px; font-size: 0.98rem; line-height: 1.6; counter-increment: sub; }
+    .zc-sub li::before {
+      content: counter(sub); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%;
+      background: var(--zc-red-tint); color: var(--zc-red-dark); font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .zc-sub strong { display: block; }
+    .zc-sub .zc-step__actions { margin-top: 10px; }
+    .zc-video {
+      margin: 6px 0 16px; border-radius: 12px; background: var(--zc-navy); aspect-ratio: 16 / 9;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #fff; text-align: center; padding: 16px;
+    }
+    .zc-video__play { width: 56px; height: 56px; border-radius: 50%; background: var(--zc-red); display: flex; align-items: center; justify-content: center; }
+    .zc-video__play svg { width: 22px; height: 22px; margin-left: 3px; }
+    .zc-video span { font-size: 0.9rem; opacity: 0.85; }
+    .zc-btn-small--primary { background: var(--zc-red); border-color: var(--zc-red); color: #fff; }
+    .zc-btn-small--primary:hover { background: var(--zc-red-dark); border-color: var(--zc-red-dark); color: #fff; }
+    .zc-hint { font-size: 0.86rem; color: var(--zc-muted); margin-top: 10px; }
+
+    /* ── CONTACT ── */
+    .zc-contact { text-align: center; padding: 26px 0 64px; }
+    .zc-contact p { font-size: 0.95rem; line-height: 1.6; color: var(--zc-muted); }
+    .zc-contact a { color: var(--zc-red); font-weight: 600; }
+
+    @media (max-width: 480px) {
+      .zc-container { padding: 0 16px; }
+      .zc-step { grid-template-columns: 40px 1fr; gap: 12px; }
+      .zc-step__marker { width: 40px; height: 40px; font-size: 0.92rem; }
+      .zc-step:not(:last-child)::before { left: 19px; top: 40px; }
+      .zc-step__card, .zc-step--current .zc-step__card { padding: 16px 16px; }
+      .zc-step__actions { flex-direction: column; }
+      .zc-btn-small { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="zc-header">
+  <a href="../zellcheck/">Fit<span>.</span>Physio<span>.</span>Katrin</a>
+</header>
+
+<main class="zc-container">
+  <section class="zc-hero">
+    <div class="zc-hero__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M3.5 7.5L12 3.5l8.5 4v9L12 20.5l-8.5-4z M3.5 7.5L12 11.5l8.5-4 M12 11.5v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    </div>
+    <h1>Dein Zellcheck ist da!</h1>
+    <p>Schön, dass dein Paket angekommen ist. Jetzt geht es um die Probe und deinen Code. Nimm dir etwa 15 Minuten Zeit, wir führen dich Schritt für Schritt durch.</p>
+  </section>
+
+  <div class="zc-steps-title">Deine nächsten Schritte</div>
+  <ol class="zc-steps">
+    <!-- 1: erledigt -->
+    <li class="zc-step zc-step--done">
+      <div class="zc-step__marker" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="zc-step__card">
+        <span class="zc-step__badge">Erledigt</span>
+        <h2>Bezahlung abgeschlossen</h2>
+      </div>
+    </li>
+
+    <!-- 2: erledigt -->
+    <li class="zc-step zc-step--done">
+      <div class="zc-step__marker" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="zc-step__card">
+        <span class="zc-step__badge">Erledigt</span>
+        <h2>Paket erhalten</h2>
+      </div>
+    </li>
+
+    <!-- 3: aktuell -->
+    <li class="zc-step zc-step--current" aria-current="step">
+      <div class="zc-step__marker" aria-hidden="true">3</div>
+      <div class="zc-step__card">
+        <span class="zc-step__badge">Jetzt dran</span>
+        <h2>Code an uns schicken, Probe versenden</h2>
+
+        <!-- TODO: Videoanleitung einbinden (YouTube/Vimeo-Embed), sobald das Video fertig ist -->
+        <div class="zc-video" role="img" aria-label="Platzhalter für die Videoanleitung">
+          <div class="zc-video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#fff"/></svg></div>
+          <strong>Videoanleitung</strong>
+          <span>So nimmst du deine Probe in wenigen Minuten</span>
+        </div>
+
+        <ol class="zc-sub">
+          <li><strong>Probe nehmen</strong>Folge der Videoanleitung oder der Anleitung im Paket. Ein kleiner Pieks, ein paar Tropfen auf die Testkarte, gut trocknen lassen.</li>
+          <li><strong>Foto vom Code an uns schicken</strong>Bevor du den Umschlag zuklebst: Fotografiere den Code auf deiner Testkarte und schick uns das Foto. Wir registrieren den Code für dich und benachrichtigen dich, sobald dein Ergebnis da ist.
+            <div class="zc-step__actions">
+              <a class="zc-btn-small zc-btn-small--primary" href="https://wa.me/4915146454151?text=Hallo%2C%20hier%20ist%20mein%20Zellcheck-Code%3A%20" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                Foto per WhatsApp senden
+              </a>
+              <a class="zc-btn-small" href="mailto:katrin@katrin-fit.net?subject=Mein%20Zellcheck-Code&amp;body=Hallo%2C%0A%0Ahier%20ist%20mein%20Zellcheck-Code%3A%20%0A%0A(Gern%20auch%20als%20Foto%20im%20Anhang.)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.8 6.5L12 13l8.2-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                Foto per E-Mail senden
+              </a>
+            </div>
+            <p class="zc-hint">Dein Code ist anonym. Er enthält keine Gesundheitsdaten.</p>
+          </li>
+          <li><strong>Probe ans Labor schicken</strong>Steck die getrocknete Testkarte in den beiliegenden Versandumschlag, kleb eine Briefmarke drauf und wirf ihn in den nächsten Briefkasten. Wichtig: Das Labor sitzt in Norwegen, du brauchst also Porto für einen Auslandsbrief.</li>
+        </ol>
+
+      </div>
+    </li>
+
+    <!-- 4 -->
+    <li class="zc-step zc-step--upcoming">
+      <div class="zc-step__marker" aria-hidden="true">4</div>
+      <div class="zc-step__card">
+        <h2>Wir melden uns bei dir</h2>
+        <p>Sobald dein Testergebnis da ist, benachrichtigen wir dich und vereinbaren mit dir einen Termin für deine Auswertung.</p>
+      </div>
+    </li>
+
+    <!-- 5 -->
+    <li class="zc-step zc-step--upcoming">
+      <div class="zc-step__marker" aria-hidden="true">5</div>
+      <div class="zc-step__card">
+        <h2>Persönliche Auswertung</h2>
+        <p>Wir gehen dein Ergebnis in 30 Minuten per Zoom gemeinsam durch, verständlich und ohne Fachchinesisch.</p>
+      </div>
+    </li>
+  </ol>
+
+  <section class="zc-contact">
+    <p>Fragen zur Probenahme? Schreib uns an <a href="mailto:katrin@katrin-fit.net">katrin@katrin-fit.net</a> oder per <a href="https://wa.me/4915146454151" target="_blank" rel="noopener">WhatsApp</a>.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div class="footer__logo">Fit<span>.</span>Physio<span>.</span>Katrin</div>
+      <nav class="footer__links" aria-label="Footer-Navigation">
+        <a href="../impressum/">Impressum</a>
+        <a href="../datenschutz/">Datenschutz</a>
+        <a href="../zellcheck/einwilligungen/">Hinweise zum Zellcheck</a>
+      </nav>
+      <p class="footer__copy">© 2026 Fit.Physio.Katrin · HL Geniusmind Ltd</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
