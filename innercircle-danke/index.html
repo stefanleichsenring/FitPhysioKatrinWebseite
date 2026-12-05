@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Willkommen im Inner Circle | Fit.Physio.Katrin</title>
+  <meta name="description" content="Danke für deine Anmeldung zum Inner Circle. Die Abbuchung erfolgt durch Digistore24.">
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  <style>
+    .tbd {
+      background: #FFE7A3; color: #5a4300 !important;
+      padding: 1px 6px; border-radius: 4px;
+      box-decoration-break: clone; -webkit-box-decoration-break: clone;
+    }
+    .icd-hero {
+      background: linear-gradient(150deg, var(--navy) 0%, #1e2d3d 60%, #12202e 100%);
+      padding: 150px 0 140px; text-align: center; position: relative; overflow: hidden;
+    }
+    .icd-hero::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 50% 30%, rgba(30,158,85,0.16) 0%, transparent 60%);
+    }
+    .icd-check {
+      width: 84px; height: 84px; border-radius: 50%; background: #1E9E55;
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 28px;
+      box-shadow: 0 10px 40px rgba(30,158,85,0.5); position: relative;
+      animation: icd-pop 0.6s var(--ease) both;
+    }
+    .icd-check svg { width: 40px; height: 40px; }
+    @keyframes icd-pop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .icd-hero h1 { color: #fff; position: relative; }
+    .icd-hero__sub { color: rgba(255,255,255,0.7); margin: 16px auto 0; max-width: 560px; position: relative; }
+
+    .icd-card {
+      max-width: 720px; margin: -80px auto 96px; position: relative; z-index: 2;
+      background: #fff; border-radius: 24px; padding: 48px;
+      box-shadow: var(--shadow-lg);
+    }
+    .icd-billing {
+      background: rgba(210,35,78,0.06); border: 2px solid var(--red);
+      border-radius: 16px; padding: 24px 26px; margin-bottom: 36px;
+      display: flex; gap: 18px; align-items: flex-start;
+    }
+    .icd-billing__icon { font-size: 1.8rem; line-height: 1; flex-shrink: 0; }
+    .icd-billing h2 { font-size: 1.25rem; color: var(--red); margin-bottom: 8px; letter-spacing: -0.01em; }
+    .icd-billing p { font-size: 1rem; line-height: 1.7; color: #555; }
+    .icd-billing strong { color: var(--navy); }
+
+    .icd-steps-title { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); margin-bottom: 8px; }
+    .icd-step { display: flex; gap: 20px; align-items: flex-start; padding: 22px 0; border-bottom: 1px solid #f0f0f0; }
+    .icd-step:last-child { border-bottom: none; padding-bottom: 0; }
+    .icd-step__num {
+      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(210,35,78,0.14), rgba(210,35,78,0.05));
+      color: var(--red); font-weight: 800; display: flex; align-items: center; justify-content: center;
+    }
+    .icd-step h3 { font-size: 1.1rem; color: var(--navy); margin-bottom: 6px; letter-spacing: -0.01em; }
+    .icd-step p { font-size: 1rem; line-height: 1.7; color: #555; }
+    .icd-step strong { color: var(--navy); }
+
+    .icd-contact { margin-top: 32px; padding-top: 24px; border-top: 1px solid #f0f0f0; font-size: 0.95rem; color: #666; line-height: 1.7; }
+    .icd-contact a { color: var(--navy); font-weight: 700; text-decoration: underline; }
+
+    .footer__links { flex-wrap: wrap; justify-content: center; gap: 10px 24px; }
+
+    @media (max-width: 640px) {
+      .icd-hero { padding: 120px 0 120px; }
+      .icd-card { padding: 32px 22px; margin-top: -72px; border-radius: 20px; }
+      .icd-billing { padding: 20px; gap: 14px; }
+      .icd-step { gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="nav" aria-label="Hauptnavigation">
+  <div class="container">
+    <div class="nav__inner">
+      <a href="../innercircle/" class="nav__logo">Fit<span>.</span>Physio<span>.</span>Katrin</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="icd-hero">
+  <div class="container">
+    <div class="icd-check" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    </div>
+    <h1>Willkommen im Inner Circle!</h1>
+    <p class="icd-hero__sub">Danke für dein Vertrauen. Ich freue mich riesig, dass du dabei bist. Am 11. Januar 2027 geht es los.</p>
+  </div>
+</section>
+
+<!-- ── INHALT ── -->
+<div class="container">
+  <div class="icd-card">
+
+    <div class="icd-billing">
+      <div class="icd-billing__icon" aria-hidden="true">💳</div>
+      <div>
+        <h2>Abbuchung erfolgt durch Digistore24</h2>
+        <p>Deine Bestellung und Zahlung wickelt unser Vertriebspartner <strong>Digistore24</strong> ab. Auf deinem Kontoauszug bzw. deiner Kreditkartenabrechnung erscheint deshalb <strong>Digistore24</strong> als Empfänger. Deine Bestellbestätigung und Rechnung bekommst du per E-Mail direkt von Digistore24.</p>
+      </div>
+    </div>
+
+    <div class="icd-steps-title">So geht es jetzt weiter</div>
+
+    <div class="icd-step">
+      <div class="icd-step__num">1</div>
+      <div>
+        <h3>Bestätigung per E-Mail</h3>
+        <p>In wenigen Minuten bekommst du eine E-Mail von Digistore24 mit deiner Bestellbestätigung. Keine Mail da? Schau bitte auch im Spam- oder Werbung-Ordner nach.</p>
+      </div>
+    </div>
+
+    <div class="icd-step">
+      <div class="icd-step__num">2</div>
+      <div>
+        <h3>Dein persönliches Vorgespräch</h3>
+        <p>Katrin meldet sich in den nächsten Tagen persönlich bei dir, bespricht alles Weitere mit dir und vereinbart einen Termin für dein Vorgespräch. Darin geht es um deine Ziele, Medikamente, Allergien und körperliche Einschränkungen, damit wir dich in die passende Gruppe einteilen können.</p>
+      </div>
+    </div>
+
+    <div class="icd-step">
+      <div class="icd-step__num">3</div>
+      <div>
+        <h3>Dein Workbook kommt per Post</h3>
+        <p>Wir beauftragen jetzt unser Logistikzentrum, dir das gedruckte Workbook zum Programm per Post an deine Adresse zu schicken. Darin bearbeitest du während der elf Wochen deine Mindset-Aufgaben.</p>
+      </div>
+    </div>
+
+    <div class="icd-step">
+      <div class="icd-step__num">4</div>
+      <div>
+        <h3>Zugang &amp; WhatsApp-Gruppe</h3>
+        <p>Ein bis zwei Tage vor dem Start bekommst du deinen Zugang zur Plattform mit allen Workouts, Plänen und Rezepten und wirst in deine WhatsApp-Gruppe aufgenommen.</p>
+      </div>
+    </div>
+
+    <div class="icd-step">
+      <div class="icd-step__num">5</div>
+      <div>
+        <h3>Start am Montag, 11.01.2027</h3>
+        <p>Wir starten gemeinsam mit dem Kick-off-Call per Zoom. Die ersten drei Wochen trainierst du 10 Minuten am Tag. Du musst also nichts vorbereiten, außer dir ein bisschen Zeit freizuhalten.</p>
+      </div>
+    </div>
+
+    <p class="icd-contact">Fragen zu deiner Bestellung oder Zahlung beantwortet dir Digistore24 direkt (die Kontaktdaten stehen in deiner Bestellbestätigung). Bei allen Fragen zum Inner Circle schreib mir gern an <a href="mailto:katrin@katrin-fit.net">katrin@katrin-fit.net</a>.<br><br>Bis bald,<br><strong style="color:var(--navy);">Katrin</strong></p>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div class="footer__logo">Fit<span>.</span>Physio<span>.</span>Katrin</div>
+      <nav class="footer__links" aria-label="Footer-Navigation">
+        <a href="../impressum/">Impressum</a>
+        <a href="../datenschutz/">Datenschutz</a>
+        <a href="mailto:katrin@katrin-fit.net">Kontakt</a>
+      </nav>
+      <p class="footer__copy">© 2026 Fit.Physio.Katrin · HL Geniusmind Ltd</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/script.js" defer></script>
+</body>
+</html>
