@@ -53,9 +53,9 @@ def to_leviro(h):
             "    .nav .nav__hamburger span { background: var(--navy); }\n" + LEVIRO_CSS + "  </style>")
 
     # ── Logo, Footer ──
-    h = rep(h, '<a href="../6am/" class="nav__logo">Fit<span>.</span>Physio<span>.</span>Katrin</a>',
+    h = rep(h, '<a href="/" class="nav__logo">Fit<span>.</span>Physio<span>.</span>Katrin</a>',
             '<a href="https://leviro.ch" class="nav__logo nav__logo--img"><img src="images/leviro-logo.png" alt="Leviro – Dive deep, fly high"></a>')
-    h = rep(h, '<div class="footer__logo">Fit<span>.</span>Physio<span>.</span>Katrin</div>',
+    h = rep(h, '<a href="/" class="footer__logo">Fit<span>.</span>Physio<span>.</span>Katrin</a>',
             '<a href="https://leviro.ch" class="footer__logo"><img src="images/leviro-logo.png" alt="Leviro – Dive deep, fly high"></a>')
     h = rep(h, r'<nav class="footer__links" aria-label="Footer-Navigation">.*?</nav>',
             '<nav class="footer__links" aria-label="Footer-Navigation">\n'
@@ -66,7 +66,7 @@ def to_leviro(h):
             '      </nav>', regex=True)
     h = rep(h, "© 2026 Fit.Physio.Katrin · HL Geniusmind Ltd", "© 2026 Leviro · in Kooperation mit Fit.Physio.Katrin")
     h = rep(h, 'Ein Retreat von Fit.Physio.Katrin &amp; <a href="https://leviro.ch" target="_blank" rel="noopener">Leviro</a>',
-            'Ein Retreat von Leviro &amp; <a href="https://fitphysiokatrin.com/6am/" target="_blank" rel="noopener">Fit.Physio.Katrin</a>')
+            'Ein Retreat von Leviro &amp; <a href="https://fitphysiokatrin.com/" target="_blank" rel="noopener">Fit.Physio.Katrin</a>')
 
     # ── Manuel zuerst: Venn-Grafik spiegeln ──
     m = re.search(r'<svg class="venn".*?</svg>', h, flags=re.S)
