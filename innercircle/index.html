@@ -12,7 +12,7 @@
   <meta property="og:title" content="Inner Circle – 11 Wochen Sport, Ernährung & Mindset">
   <meta property="og:description" content="Kleine Gruppe, persönliche Begleitung, Start am 11.01.2027.">
   <meta property="og:url" content="https://fitphysiokatrin.com/innercircle">
-  <meta property="og:image" content="https://fitphysiokatrin.com/innercircle/images/inner-circle-produkt.jpg">
+  <meta property="og:image" content="https://fitphysiokatrin.com/innercircle/images/ic-angebot.jpg">
   <meta property="og:site_name" content="Fit.Physio.Katrin">
 
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -175,7 +175,7 @@
       box-shadow: 0 24px 80px rgba(0,0,0,0.4);
     }
     .ic-offer__visual { background: var(--navy); display: flex; flex-direction: column; }
-    .ic-offer__visual img { width: 100%; aspect-ratio: 1248/700; object-fit: cover; display: block; }
+    .ic-offer__visual img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
     .ic-offer__facts { padding: 28px 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; flex: 1; align-content: center; }
     .ic-offer__fact-num { font-size: 1.5rem; font-weight: 800; color: #fff; line-height: 1.1; }
     .ic-offer__fact-label { font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 4px; }
@@ -237,6 +237,15 @@
 
     .footer__links { flex-wrap: wrap; justify-content: center; gap: 10px 24px; }
 
+    /* ── EIN BLICK HINEIN ── */
+    .ic-peek { display: grid; gap: 88px; }
+    .ic-peek__row { display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; align-items: center; }
+    .ic-peek__row--rev .ic-peek__media { order: 2; }
+    .ic-peek__media img { width: 100%; height: auto; display: block; border-radius: 24px; box-shadow: var(--shadow-lg); }
+    .ic-peek__media--photo img { aspect-ratio: 4/5; object-fit: cover; max-width: 440px; margin: 0 auto; }
+    .ic-peek__text h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); color: var(--navy); margin-bottom: 16px; line-height: 1.25; }
+    .ic-peek__text p { color: #555; font-size: 1.05rem; line-height: 1.75; }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
       .ic-hero__img { max-width: 420px; margin: 0 auto; }
@@ -244,6 +253,9 @@
       .ic-pillars, .ic-testimonials, .ic-care, .ic-fit, .ic-offer { grid-template-columns: 1fr; }
       .ic-care { gap: 40px; }
       .ic-care img { max-width: 420px; margin: 0 auto; display: block; }
+      .ic-peek { gap: 64px; }
+      .ic-peek__row { grid-template-columns: 1fr; gap: 28px; }
+      .ic-peek__row--rev .ic-peek__media { order: 0; }
     }
     @media (max-width: 640px) {
       .ic-pillar, .ic-fit__box { padding: 30px 24px; }
@@ -382,12 +394,57 @@
   </div>
 </section>
 
+<!-- ── EIN BLICK HINEIN ── -->
+<section class="section" id="einblick">
+  <div class="container">
+    <div class="ic-head">
+      <span class="ic-label">Ein Blick hinein</span>
+      <h2 class="fade-up">So sieht dein Inner Circle aus</h2>
+      <p>Trainingsplan, Workbook, Ernährungspläne und Live-Termine: Das alles bekommst du für deine elf Wochen.</p>
+    </div>
+    <div class="ic-peek">
+      <div class="ic-peek__row fade-up">
+        <div class="ic-peek__media"><img src="images/ic-plattform.jpg" alt="Die Inner-Circle-Kursplattform auf dem Handy: Wochenübersicht, Trainingstage und Übungsvideo" loading="lazy" width="1200" height="900"></div>
+        <div class="ic-peek__text">
+          <span class="ic-label">Kursplattform</span>
+          <h3>Alles an einem Ort, jederzeit abrufbar</h3>
+          <p>Auf der Kursplattform findest du deinen Trainingsplan für alle 11 Wochen, Tag für Tag aufgebaut. Jede Übung ist als Video aufgezeichnet, und jede Woche warten deine Unterlagen zum Herunterladen auf dich.</p>
+        </div>
+      </div>
+      <div class="ic-peek__row ic-peek__row--rev fade-up">
+        <div class="ic-peek__media ic-peek__media--photo"><img src="images/ic-workbook.jpg" alt="Das gedruckte Inner-Circle-Workbook neben dem Laptop mit einem Workout von Katrin" loading="lazy" width="960" height="1200"></div>
+        <div class="ic-peek__text">
+          <span class="ic-label">Workbook</span>
+          <h3>Dein Workbook kommt per Post</h3>
+          <p>YES &amp; NO Liste, Rezeptbuch und Einkaufslisten bekommst du als gedrucktes Ringheft nach Hause. Zusätzlich findest du alles digital auf der Kursplattform, auf Wunsch auch als PDF per WhatsApp.</p>
+        </div>
+      </div>
+      <div class="ic-peek__row fade-up">
+        <div class="ic-peek__media"><img src="images/ic-ernaehrung.jpg" alt="Seiten aus dem Ernährungsteil: YES &amp; NO Liste, Ernährungsplan, Wochenübersicht und Rezepte" loading="lazy" width="1200" height="900"></div>
+        <div class="ic-peek__text">
+          <span class="ic-label">Ernährung</span>
+          <h3>Du weißt jeden Tag, was auf den Teller kommt</h3>
+          <p>Die YES &amp; NO Liste nimmt dir die Entscheidung ab. Dazu bekommst du Wochenpläne, Rezepte und Einkaufslisten, damit du nicht lange überlegen musst.</p>
+        </div>
+      </div>
+      <div class="ic-peek__row ic-peek__row--rev fade-up">
+        <div class="ic-peek__media ic-peek__media--photo"><img src="images/ic-live.jpg" alt="Katrin beim Live-Training per Zoom mit Timer in der Hand" loading="lazy" width="960" height="1200"></div>
+        <div class="ic-peek__text">
+          <span class="ic-label">Live per Zoom</span>
+          <h3>Samstags trainieren wir live zusammen</h3>
+          <p>Jeden Samstag um 9 Uhr gibt es ein Live-Workout mit mir per Zoom. Dazu kommen drei Gruppen-Live-Calls zum Start, zur Halbzeit und zum Abschluss. Die Links bekommst du in der WhatsApp-Gruppe.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ── PERSÖNLICHE BEGLEITUNG ── -->
 <section class="section section--dark">
   <div class="container">
     <div class="ic-care">
       <div class="fade-up">
-        <img src="images/katrin-training.jpg" alt="Katrin beim Training" loading="lazy">
+        <img src="images/ic-coaching.jpg" alt="Katrin begleitet ihre Teilnehmerinnen persönlich am Laptop" loading="lazy">
       </div>
       <div class="fade-up fade-up-delay-1">
         <span class="ic-label">Das Herzstück</span>
@@ -569,7 +626,7 @@
 
     <div class="ic-offer fade-up">
       <div class="ic-offer__visual">
-        <img src="images/inner-circle-produkt.jpg" alt="Inner Circle – Sport, Ernährung &amp; Mindset" loading="lazy">
+        <img src="images/ic-angebot-bild.jpg" alt="Inner Circle: Kursplattform, Workbook, Ernährungsplan und Live-Training mit Katrin" loading="lazy">
         <div class="ic-offer__facts">
           <div><div class="ic-offer__fact-num">11 Wochen</div><div class="ic-offer__fact-label">ab 11.01.2027</div></div>
           <div><div class="ic-offer__fact-num">10–12</div><div class="ic-offer__fact-label">Frauen pro Gruppe</div></div>
